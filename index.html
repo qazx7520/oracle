@@ -5543,5 +5543,36 @@ const opt=document.createElement('option');opt.value='작품순';$('#archive-fil
  }
  editionLabels();new MutationObserver(editionLabels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();</script>
+<style id="waka-source-readability-final">
+/* Solid footer surface: keep credits readable over all page scenery. */
+body > footer:has(.waka-source-credit){
+  position:relative; isolation:isolate; background:#fff !important;
+  background-image:none !important; color:#4d4147 !important;
+  border-top:1px solid #e3cbd2; padding:26px 0 30px;
+  text-shadow:none !important;
+}
+body > footer .footer-inner{color:#4d4147 !important;font-size:12px;line-height:1.8}
+body > footer .footer-brand{color:#74394f !important;font-size:16px}
+body > footer .waka-source-credit{
+  box-sizing:border-box; width:calc(100% - 64px); max-width:1106px;
+  margin:18px auto 0; padding:20px 24px; background:#fff !important;
+  border:1px solid #e5cdd5; border-radius:14px;
+  box-shadow:0 3px 14px rgba(93,53,68,.06);
+  font-size:14px; line-height:1.85; color:#493e43 !important;
+  overflow-wrap:anywhere; text-shadow:none !important;
+}
+body > footer .waka-source-credit h2{font:700 18px/1.6 var(--serif);color:#38252f !important;margin:0 0 8px}
+body > footer .waka-source-credit a,.waka-source-inline a{color:#852d50 !important;font-weight:700;text-decoration:underline;text-underline-offset:3px;text-shadow:none !important}
+body > footer .waka-source-credit p{color:#493e43 !important;margin:7px 0 0;max-width:900px}
+.waka-source-inline{padding:12px 14px;background:#fff !important;border:1px solid #e5cdd5;border-radius:9px;color:#493e43 !important;font-size:13px;line-height:1.8;overflow-wrap:anywhere;text-shadow:none !important}
+.waka-source-inline span{display:block;color:#493e43 !important;font-weight:700}
+@media(max-width:730px){
+ body > footer:has(.waka-source-credit){padding:20px 0 calc(22px + env(safe-area-inset-bottom,0px))}
+ body > footer .waka-source-credit{width:calc(100% - 36px);padding:16px;margin-top:14px;font-size:13px;line-height:1.85}
+ body > footer .waka-source-credit h2{font-size:17px}
+ body > footer .footer-inner{font-size:12px;gap:5px}
+ body > footer .waka-source-credit a{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+}
+</style>
 </body>
 </html>
