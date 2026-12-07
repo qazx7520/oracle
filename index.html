@@ -3,7 +3,7 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;self&#39; &#39;sha256-sXR1BuDNZWKeECC58jgbsgkrZpG9B+q/WMY/ZCS+1MI=&#39; &#39;sha256-mDG6oFN0KDh7VX0v4XYQaLMjMphVdzsQT40ZX0+ooSM=&#39; &#39;sha256-E6XaB94xkox6dnetkeoi+Io4HOHPiLJGhgNu0k9my6M=&#39; &#39;sha256-tssbxYnN/EOyATz7wEYgQulWnNTpbaczy7JTmzTEjz4=&#39; &#39;sha256-gbshabDxKc/Sp1sJ5JExh9CLufcaXS9KJAmEog/uR74=&#39; &#39;sha256-2KDnBcqOYpF5Bd7xCL4QzNYuifmc/yTHAasYEEKhaCU=&#39; &#39;sha256-l8sEktoktPOCEyXvvOJGbA+/bpIj/qgsBsJWOATFBeE=&#39; &#39;sha256-e9e8KuAGKKXXTYZcJbQRsJ7knR/evVCh8f3qCcMemsw=&#39; &#39;sha256-ZAcw3zcDgvHs08Fhuc7B6XF9BV+LAV/gge6zhzmqaGE=&#39; &#39;sha256-71bb5MIefqdCgHCNjb8OphuAvsLjCJu7x6/l1qxWZtM=&#39; &#39;sha256-boAl4ldZiOvmN0urdP+gwCH+WIWZtQN3BFFNex42IMo=&#39; &#39;sha256-48VTREB0IHLKFJBU3AAMmNtMEp3lfo3zzuPmKADRxhc=&#39; &#39;sha256-XBEJdukO0vd3p1HL36cIHxEdk3LL4uUAkGO3Gcqw4ik=&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39; https://fonts.googleapis.com; font-src &#39;self&#39; https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src &#39;self&#39; data: blob:; media-src &#39;self&#39; blob:; connect-src &#39;self&#39;; base-uri &#39;self&#39;; form-action &#39;self&#39;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;self&#39; &#39;sha256-sXR1BuDNZWKeECC58jgbsgkrZpG9B+q/WMY/ZCS+1MI=&#39; &#39;sha256-mDG6oFN0KDh7VX0v4XYQaLMjMphVdzsQT40ZX0+ooSM=&#39; &#39;sha256-E6XaB94xkox6dnetkeoi+Io4HOHPiLJGhgNu0k9my6M=&#39; &#39;sha256-tssbxYnN/EOyATz7wEYgQulWnNTpbaczy7JTmzTEjz4=&#39; &#39;sha256-jkVYkSW6GR3hQzcMfi7+foYjv/Zq2iyF+uFvdY8Sm+0=&#39; &#39;sha256-2KDnBcqOYpF5Bd7xCL4QzNYuifmc/yTHAasYEEKhaCU=&#39; &#39;sha256-l8sEktoktPOCEyXvvOJGbA+/bpIj/qgsBsJWOATFBeE=&#39; &#39;sha256-e9e8KuAGKKXXTYZcJbQRsJ7knR/evVCh8f3qCcMemsw=&#39; &#39;sha256-ZAcw3zcDgvHs08Fhuc7B6XF9BV+LAV/gge6zhzmqaGE=&#39; &#39;sha256-71bb5MIefqdCgHCNjb8OphuAvsLjCJu7x6/l1qxWZtM=&#39; &#39;sha256-boAl4ldZiOvmN0urdP+gwCH+WIWZtQN3BFFNex42IMo=&#39; &#39;sha256-48VTREB0IHLKFJBU3AAMmNtMEp3lfo3zzuPmKADRxhc=&#39; &#39;sha256-XBEJdukO0vd3p1HL36cIHxEdk3LL4uUAkGO3Gcqw4ik=&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39; https://fonts.googleapis.com; font-src &#39;self&#39; https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src &#39;self&#39; data: blob:; media-src &#39;self&#39; blob:; connect-src &#39;self&#39;; base-uri &#39;self&#39;; form-action &#39;self&#39;">
   <base href="/oracle/">
 <script data-lang="ko">'use strict';
 
@@ -184,7 +184,7 @@
               <p data-recommend-copy="intro">오늘의 이야기나 감정으로 백인일수 한 수를 만나 보세요.</p>
             </div>
             <form id="recommend-form" autocomplete="off" novalidate>
-              <h1 id="recommend-input-title"><label for="recommend-input" data-recommend-copy="title">오늘 무슨 일이 있었어?</label></h1>
+              <h1 id="recommend-input-title"><label for="recommend-input" data-recommend-copy="title">오늘 무슨 일이 있었나요?</label></h1>
               <textarea class="mood-note" id="recommend-input" rows="3" required autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="recommend-privacy recommend-count"></textarea>
               <p id="recommend-count">0 / 500</p>
               <p id="recommend-privacy" data-recommend-copy="privacy">입력한 문장은 전송하거나 저장하지 않아요.</p>
@@ -1454,7 +1454,7 @@
       window.renderWakaActionBook?.(w);
       const reasons=pendingRecommendation?.card===w?pendingRecommendation.reasons:null;
       $('#recommend-reason').hidden=!reasons;
-      $('#recommend-reason-title').textContent=T('왜 이 와카인가요?','なぜこの和歌なの？');
+      $('#recommend-reason-title').textContent=T('왜 이 와카인가요?','なぜこの和歌が選ばれたのでしょうか？');
       $('#recommend-reason-copy').textContent=reasons?.[currentLang]||'';
       $('#random-reading-label').textContent=T('무작위 감상','ランダム鑑賞');
       if(w.deckId<=80)window.wakaProfessorRender?.(w, false);
@@ -3026,7 +3026,7 @@
 
 
 <script src="recommend-local.js"></script>
-<script src="recommend-ui.js?v=mood-confirm"></script>
+<script src="recommend-ui.js?v=v25"></script>
 <script defer src="site/collection-transfer.js"></script>
 <script defer src="site/transfer-ui.js"></script>
 
