@@ -1300,8 +1300,17 @@ html[lang="ja"] button,html[lang="ja"] input,html[lang="ja"] textarea,html[lang=
       <div class="shell">
         <div class="app-layout">
           <section class="panel control-panel" aria-label="감정 선택">
-            <h3>오늘의 와카</h3><p class="helper">오늘의 이야기를 적거나 감정을 골라, 내 마음에 어울리는 고전 와카를 만나 보세요.</p>
-            <div id="sentence-panel" style="margin:16px 0"><label id="sentence-label" for="sentence-input">오늘, 어떤 하루를 보내셨나요?</label><textarea id="sentence-input" class="mood-note" maxlength="500" autocomplete="off"></textarea><p id="sentence-privacy" class="helper"></p><button id="sentence-go" class="btn btn-primary" type="button">문장으로 와카 만나기</button> <button id="sentence-random" class="btn btn-outline" type="button">무작위 감상</button><p id="sentence-status" role="status"></p></div><div class="mood-list" role="group" aria-label="감정 종류">
+            <form id="recommend-form" autocomplete="off" novalidate>
+              <h1><label for="recommend-input" data-recommend-copy="title">오늘 무슨 일이 있었어?</label></h1>
+              <textarea class="mood-note" id="recommend-input" rows="4" required autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="recommend-privacy recommend-count"></textarea>
+              <p id="recommend-count">0 / 500</p>
+              <p id="recommend-privacy" data-recommend-copy="privacy">입력한 문장은 전송하거나 저장하지 않아요.</p>
+              <button id="recommend-submit" class="btn btn-primary mood-confirm" type="submit" data-recommend-copy="submit">나에게 맞는 와카 한 수 ✦</button>
+            </form>
+            <p id="recommend-status" role="status" aria-live="polite"></p>
+            <div id="recommend-recovery">
+              <h2 id="recommend-mood-label" data-recommend-copy="mood">지금 감정으로 빠르게 뽑기</h2>
+              <div class="mood-list" role="group" aria-labelledby="recommend-mood-label">
               <button type="button" class="mood-btn" data-mood="설렘" aria-pressed="false"><span class="mood-emoji" aria-hidden="true">💕</span><span>설렘<small>10편의 와카</small></span></button>
               <button type="button" class="mood-btn selected" data-mood="그리움" aria-pressed="true"><span class="mood-emoji" aria-hidden="true">🍂</span><span>그리움<small>10편의 와카</small></span></button>
               <button type="button" class="mood-btn" data-mood="슬픔" aria-pressed="false"><span class="mood-emoji" aria-hidden="true">🌧️</span><span>슬픔<small>10편의 와카</small></span></button>
@@ -1310,16 +1319,14 @@ html[lang="ja"] button,html[lang="ja"] input,html[lang="ja"] textarea,html[lang=
               <button type="button" class="mood-btn" data-mood="행복" aria-pressed="false"><span class="mood-emoji" aria-hidden="true">🌸</span><span>행복<small>10편의 와카</small></span></button>
               <button type="button" class="mood-btn" data-mood="불안" aria-pressed="false"><span class="mood-emoji" aria-hidden="true">🌫️</span><span>불안<small>10편의 와카</small></span></button>
               <button type="button" class="mood-btn" data-mood="평온" aria-pressed="false"><span class="mood-emoji" aria-hidden="true">🍃</span><span>평온<small>10편의 와카</small></span></button>
+              </div>
+              <p class="draw-progress" id="draw-progress" aria-live="polite"></p>
+              <button class="btn btn-small btn-outline" id="recommend-random" type="button" data-recommend-copy="random">무작위 감상</button>
             </div>
-            <div class="draw-progress" id="draw-progress" aria-live="polite">감정을 선택해 주세요</div>
-            <div class="mood-confirm-area">
-
-              <strong id="selected-mood" class="selected-mood" hidden></strong>
-              <p id="mood-status" class="mood-status">감정을 선택하고 확인해 주세요.</p>
-              <label style="display:none" for="mood-note">오늘 이런 마음이 든 이유는? <span style="font-weight:400;color:#ab9698">(선택 사항)</span></label>
-              <textarea id="mood-note" hidden style="display:none" class="mood-note" maxlength="180" placeholder="예: 새로운 도전을 앞두고 조금 긴장돼요. 적지 않고 넘어가도 괜찮아요."></textarea>
-              <button id="mood-confirm" class="btn btn-primary mood-confirm" type="button" disabled>이 감정으로 오늘의 와카 만나기 →</button>
-            </div>
+            <section id="recommend-support" hidden aria-labelledby="recommend-support-title" tabindex="-1">
+              <h2 id="recommend-support-title" data-recommend-copy="supportTitle">지금은 도움을 받아도 괜찮아요</h2>
+              <p data-recommend-copy="supportBody"></p>
+            </section>
           </section>
         </div>
         <section id="ritual-page" class="ritual-page ready" aria-label="와카를 만나는 공간" hidden>
@@ -1335,10 +1342,11 @@ html[lang="ja"] button,html[lang="ja"] input,html[lang="ja"] textarea,html[lang=
               <div class="ready-seal" aria-hidden="true"><span>和</span></div>
               <h2><span id="chosen-mood-emoji">🍂</span> <span id="chosen-mood">그리움</span>의 마음을 골랐군요</h2>
               <p>이 마음에 어울리는 와카를 열어 보세요.</p>
-              <p id="ritual-note" class="ritual-note"></p><button id="ritual-draw-btn" class="btn btn-primary ritual-draw-btn" type="button">오늘의 와카 받기 <span aria-hidden="true">✦</span></button>
+              <button id="ritual-draw-btn" class="btn btn-primary ritual-draw-btn" type="button">오늘의 와카 받기 <span aria-hidden="true">✦</span></button>
             </div>
             <div id="ritual-result" class="ritual-result" hidden>
               <div class="arrival-message" role="status" aria-live="polite">
+                <p id="random-reading-label" hidden>무작위 감상</p>
                 <h2 id="ritual-title">오늘의 와카가 도착했어요!</h2>
                 <p id="ritual-subtitle">카드를 눌러 와카를 읽어 보세요.</p>
               </div>
@@ -1358,6 +1366,10 @@ html[lang="ja"] button,html[lang="ja"] input,html[lang="ja"] textarea,html[lang=
               <div class="poem-meta"><span class="chip" id="poem-category"></span><span class="author-txt" id="poem-author"></span></div>
               <div class="poem-study-toolbar"><span class="poem-study-label">✦ 원문 읽기 도움</span><button type="button" class="ruby-switch" data-furigana-toggle aria-pressed="false" aria-label="와카 원문의 후리가나 켜기">후리가나 OFF</button></div>
               <p class="poem-original waka-with-ruby" id="poem-original"></p><div class="dual-translation"><p class="translation-label" id="translation-primary-label">✿ 와카 해석</p><p class="translated" id="poem-translation"></p><p id="poem-translation-review" class="translation-review-note"></p><div id="translation-korean-wrap" hidden><p class="translation-label">🇰🇷 한국어 번역</p><p class="translated translation-korean" id="poem-translation-korean"></p></div></div>
+              <section class="explainer-block waka-recommend-reason" id="recommend-reason" hidden>
+                <h3 id="recommend-reason-title">왜 이 와카인가요?</h3>
+                <p id="recommend-reason-copy"></p>
+              </section>
               <div class="poetry-explainer">
                 <div class="explainer-block story-block"><span class="explainer-index">01 · 歌人と時代 / POET & ERA</span><h4>이 시를 쓴 사람은 어떤 시대를 살았을까?</h4><div class="story-period" id="story-era"></div><div class="story-author" id="story-author"></div><p id="poem-background"></p><p class="story-bridge" id="story-bridge"></p></div>
                 <details class="explainer-block words-optional"><summary><span>03 · ことば / WORD NOTES</span><strong>원문 속 고전어가 더 궁금하다면</strong><span aria-hidden="true">＋</span></summary><div class="words-inner"><p class="vocab-intro">원문에 등장하는 한자와 고전 표현을 차례대로 살펴보세요.</p><p class="vocab-bookmark-hint">일본어 공부에 활용하려면 단어를 별표로 저장할 수 있어요.</p><div class="vocab-list" id="poem-vocab"></div><div class="classical-note" id="poem-classical-note"></div><div class="core-expression"><strong class="core-expression-heading">✿ 작품의 핵심 표현</strong><div class="term-chip" id="poem-term"></div><p id="poem-usage"></p></div></div></details>
@@ -1387,7 +1399,6 @@ html[lang="ja"] button,html[lang="ja"] input,html[lang="ja"] textarea,html[lang=
               </div>
               <section class="lucky-ar-callout"><div class="lucky-ar-kicker">✿ WAKA × AR</div><strong id="lucky-ar-title">뽑은 와카를 풍경 속에 남겨 보세요</strong><p id="lucky-ar-desc">카메라로 촬영하거나 앨범에서 사진을 골라, 방금 뽑은 와카를 나만의 작품으로 기록할 수 있어요.</p><button type="button" class="btn btn-small btn-primary waka-ar-btn" id="open-waka-ar">✧ 나만의 와카 AR로 기록하기</button></section>
               <p class="collection-added" id="collected-message" aria-live="polite"></p><p class="repeat-badge" id="duplicate-card-badge" hidden>✧ 다시 만난 와카 · 이미 수집한 카드예요</p>
-              <p class="interpret-notice" id="emotion-note-result"></p>
               <div class="result-actions"><button type="button" class="btn btn-small btn-primary card-download-btn" id="download-current-card">↓ 카드 이미지 저장</button><button type="button" class="btn btn-small btn-outline" id="result-to-collection" data-goto="collection">도감으로 이동</button><button type="button" class="btn btn-small btn-light" id="write-diary">이 마음 일기로 남기기 ↗</button><button type="button" class="btn btn-outline return-to-moods" id="another-mood-btn">✿ 다른 마음 고르기</button></div>
               <div class="share-invitation"><strong>✿ 오늘의 한 줄이 누군가에게 위로가 될지도 몰라요</strong><p>오늘의 다짐이나 감상을 시 또는 짧은 글로 남기고 서로 응원해 보세요.</p><button type="button" class="btn btn-primary" id="write-community">시·다짐 남기기 ↗</button></div>
             </div>
@@ -2544,9 +2555,11 @@ html[lang="ja"] button,html[lang="ja"] input,html[lang="ja"] textarea,html[lang=
       document.querySelector('#poem-usage').textContent=localizedField(w,'usage');
       document.querySelector('#poem-background').textContent=localizedField(w,'background');
       window.renderWakaActionBook?.(w);
-      const reason=document.querySelector('#emotion-note-result');
-      reason.textContent=pendingRecommendation?.link&&pendingRecommendation.card===w?reasonFor(pendingRecommendation):'';
-      reason.hidden=!reason.textContent;
+      const reasons=pendingRecommendation?.card===w?pendingRecommendation.reasons:null;
+      $('#recommend-reason').hidden=!reasons;
+      $('#recommend-reason-title').textContent=T('왜 이 와카인가요?','なぜこの和歌なの？');
+      $('#recommend-reason-copy').textContent=reasons?.[currentLang]||'';
+      $('#random-reading-label').textContent=T('무작위 감상','ランダム鑑賞');
       if(w.deckId<=80)window.wakaProfessorRender?.(w, false);
       document.querySelector('#diary-association').textContent=`✿ ${T('현재 선택된 와카','選んだ和歌')}: ${w.author} · ${moodLabel(w.tag)}`;
     }
@@ -2589,11 +2602,8 @@ html[lang="ja"] button,html[lang="ja"] input,html[lang="ja"] textarea,html[lang=
       updateStats();renderEntries();renderArchive();renderCommunity();renderSavedVocab();updateBookmarkButtons();
       document.querySelector('#today-label').textContent=dateLong(new Date());
       if(currentMood){
-        document.querySelector('#selected-mood').textContent=MOOD_EMOJI[currentMood]+' '+moodLabel(currentMood);
         document.querySelector('#chosen-mood').textContent=moodLabel(currentMood);
         updateMoodProgress();
-      } else {
-        document.querySelector('#mood-status').textContent=T('선택한 감정을 확인한 다음 카드 받기 화면으로 넘어가요.','気持ちを選び、確認するとカードを引く画面へ進みます。');
       }
       if(currentWaka){
         document.querySelector('#diary-association').textContent=`✿ ${T('현재 선택된 와카','選んだ和歌')}: ${currentWaka.author} · ${moodLabel(currentWaka.tag)}`;
@@ -2621,7 +2631,6 @@ html[lang="ja"] button,html[lang="ja"] input,html[lang="ja"] textarea,html[lang=
       }
       if(detailWaka&&document.querySelector('#card-detail-dialog').open)renderArchiveDetailLocalized(detailWaka);
       if(currentMood){
-        document.querySelector('#ritual-note').textContent=currentNote?'“'+currentNote+'”':T('오늘의 마음 한 줄은 건너뛰었어요.','今日の気持ちのメモは省略しました。');
         if(!currentWaka)document.querySelector('#ritual-draw-btn').childNodes[0].textContent=T('오늘의 와카 받기 ','今日の和歌を受け取る ');
       }
     }
@@ -2635,7 +2644,7 @@ html[lang="ja"] button,html[lang="ja"] input,html[lang="ja"] textarea,html[lang=
     const $$=sel=>Array.from(document.querySelectorAll(sel));
     const byId=new Map(wakaDatabase.map(w=>[w.deckId,w]));
     const poemByNumber=new Map(wakaDatabase.map(w=>[w.number,w]));
-    let pendingRecommendation=null;let currentMood=null,currentNote='',currentWaka=null,currentSaved=false,currentWasDuplicate=false;
+    let pendingRecommendation=null;let currentMood=null,currentWaka=null,currentSaved=false,currentWasDuplicate=false;
     let toastTimer,revealTimer,ritualFocusOrigin,detailWaka=null;
     let activeFilter='전체';
     let collection=loadCollection();
@@ -2754,8 +2763,6 @@ html[lang="ja"] button,html[lang="ja"] input,html[lang="ja"] textarea,html[lang=
       if(!currentMood){$('#draw-progress').textContent=T('감정을 선택해 주세요','感情を選んでください');return}
       const all=wakaDatabase.filter(w=>w.tag===currentMood),total=all.length,count=all.filter(owned).length;
       $('#draw-progress').textContent=`${MOOD_EMOJI[currentMood]} ${moodLabel(currentMood)} · ${T(`${total}장 중 ${count}장 수집`,`${total}枚中${count}枚獲得`)}`;
-      $('#mood-confirm').disabled=false;
-      $('#mood-status').textContent=count===total?T('이 감정의 카드를 모두 모았어요!','この感情のカードをすべて集めました！'):T(`${moodLabel(currentMood)} · 미수집 ${total-count}장 · 신규 작품은 도감에서 감상`,`${moodLabel(currentMood)} · 未獲得${total-count}枚・追加作品は図鑑で鑑賞`);
     }
     function selectMood(mood){
       if(!MOOD_EMOJI[mood])return;
@@ -2764,8 +2771,6 @@ html[lang="ja"] button,html[lang="ja"] input,html[lang="ja"] textarea,html[lang=
         const selected=el.dataset.mood===mood;
         el.classList.toggle('selected',selected);el.setAttribute('aria-pressed',String(selected));
       });
-      $('#selected-mood').textContent=MOOD_EMOJI[mood]+' '+moodLabel(mood);
-      $('#selected-mood').hidden=false;
       updateMoodProgress();
     }
     function switchTab(tab){
@@ -2777,6 +2782,7 @@ html[lang="ja"] button,html[lang="ja"] input,html[lang="ja"] textarea,html[lang=
         el.classList.toggle('active',active);
         active?el.setAttribute('aria-current','page'):el.removeAttribute('aria-current');
       });
+      document.dispatchEvent(new CustomEvent('waka:view',{detail:target}));
       if(target==='collection')renderArchive();
       if(target==='study')renderSavedVocab();
       if(target==='community')renderCommunity();
@@ -2784,13 +2790,14 @@ html[lang="ja"] button,html[lang="ja"] input,html[lang="ja"] textarea,html[lang=
     }
     $$('[data-goto]').forEach(btn=>btn.addEventListener('click',()=>switchTab(btn.dataset.goto)));
     $('#learn-more').addEventListener('click',()=>window.wakaWelcomeOpen?.());
-    $$('[data-mood]').forEach(btn=>btn.addEventListener('click',()=>selectMood(btn.dataset.mood)));
-    $('#mood-confirm').addEventListener('click',()=>{
-      if(!currentMood){notify(T('먼저 오늘의 감정을 선택해 주세요.','先に今日の気持ちを選んでください。'));return}
-      currentNote=''; pendingRecommendation=null; $('#mood-note').value=''; $('#sentence-input').value='';
-      showRitual();
-    });
+    function hideRecommendationReason(){
+      $('#recommend-reason').hidden=true;
+      $('#recommend-reason-copy').textContent='';
+    }
     function showRitual(){
+      hideRecommendationReason();
+      $('#random-reading-label').hidden=!pendingRecommendation?.random;
+      $('#random-reading-label').textContent=T('무작위 감상','ランダム鑑賞');
       stopHomeMusic();
       ritualFocusOrigin=document.activeElement;
       currentWaka=null;currentSaved=false;currentWasDuplicate=false;clearTimeout(revealTimer);
@@ -2801,7 +2808,6 @@ html[lang="ja"] button,html[lang="ja"] input,html[lang="ja"] textarea,html[lang=
       $('#ritual-ready').hidden=false;$('#ritual-result').hidden=true;
       $('#chosen-mood').textContent=moodLabel(currentMood);
       $('#chosen-mood-emoji').textContent=MOOD_EMOJI[currentMood];
-      $('#ritual-note').textContent=currentNote?'“'+currentNote+'”':T('오늘의 마음 한 줄은 건너뛰었어요.','今日の気持ちのメモは省略しました。');
       $('#ritual-step').textContent='STEP 02 / 02';
       $('#ritual-draw-btn').disabled=false;
       $('#ritual-draw-btn').textContent=T('오늘의 와카 받기 ✦','今日の和歌を受け取る ✦');
@@ -2816,6 +2822,8 @@ html[lang="ja"] button,html[lang="ja"] input,html[lang="ja"] textarea,html[lang=
       $('#ritual-draw-btn').click();
     }
     function closeRitual(){
+      pendingRecommendation=null;
+      hideRecommendationReason();
       clearTimeout(revealTimer);
       hideNewCardUnlock(false);
       $('#ritual-page').hidden=true;
@@ -2915,6 +2923,7 @@ html[lang="ja"] button,html[lang="ja"] input,html[lang="ja"] textarea,html[lang=
       $('.card-back').setAttribute('aria-hidden',String(flip));
       $('#interpretation').classList.remove('visible');
       if(!flip){
+        hideRecommendationReason();
         $('#result-waka-heart').hidden=true;
         stopBgm();
         $('#ritual-page').className='ritual-page arrived';
@@ -2947,7 +2956,7 @@ html[lang="ja"] button,html[lang="ja"] input,html[lang="ja"] textarea,html[lang=
     $('#card-scene').addEventListener('click',toggleCardFlip);
     $('#card-scene').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleCardFlip()}});
     $('#today-label').textContent=dateLong(new Date());
-    function formatWaka(w){return `${T('오늘의 와카 오라클','今日の和歌オラクル')} · ${wakaCategory(w)}\n${w.original}\n— ${w.author}\n${T('번역','現代語訳')}: ${localizedField(w,'translation')}\n${translationCreditFor(w)}${NICHIBUN_TRANSLATION_REVIEW[String(w.deckId)]?'\n国際日本文化研究センター　和歌データベース '+NICHIBUN_TRANSLATION_REVIEW[String(w.deckId)].url:''}\n${T('표현','表現')}: ${w.term} — ${localizedField(w,'usage')}\n${T('배경','背景')}: ${localizedField(w,'background')}\n${T('오늘의 운세','今日のおみくじ')}: ${localizedField(w,'fortune')}\n${T('행운 아이템','ラッキーアイテム')}: ${localizedField(w,'luckyItem')}\n${T('행운 색상','ラッキーカラー')}: ${localizedField(w,'luckyColor')}`}
+    function formatWaka(w){return `${T('오늘의 와카 오라클','今日の和歌オラクル')} · ${wakaCategory(w)}\n${w.original}\n— ${w.author}\n${T('번역','現代語訳')}: ${localizedField(w,'translation')}\n${NICHIBUN_TRANSLATION_REVIEW[String(w.deckId)]?T("작품 출처","作品の出典"):T("번역 출처 미확인","翻訳の出典未確認")}${NICHIBUN_TRANSLATION_REVIEW[String(w.deckId)]?'\n国際日本文化研究センター　和歌データベース '+NICHIBUN_TRANSLATION_REVIEW[String(w.deckId)].url:''}\n${T('표현','表現')}: ${w.term} — ${localizedField(w,'usage')}\n${T('배경','背景')}: ${localizedField(w,'background')}\n${T('오늘의 운세','今日のおみくじ')}: ${localizedField(w,'fortune')}\n${T('행운 아이템','ラッキーアイテム')}: ${localizedField(w,'luckyItem')}\n${T('행운 색상','ラッキーカラー')}: ${localizedField(w,'luckyColor')}`}
     async function copyText(value){
       try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(value);
       else{const inp=document.createElement('textarea');inp.value=value;inp.style.position='fixed';inp.style.opacity='0';document.body.appendChild(inp);inp.select();if(!document.execCommand('copy'))throw new Error('clipboard');inp.remove()}
@@ -2962,7 +2971,6 @@ html[lang="ja"] button,html[lang="ja"] input,html[lang="ja"] textarea,html[lang=
     $('#write-diary').addEventListener('click',()=>{
       closeRitual();switchTab('demo');
       $('#diary-section').scrollIntoView({behavior:'smooth',block:'start'});
-      if(currentNote&&!$('#diary-body').value.trim())$('#diary-body').value=currentNote+'\n\n';
       setTimeout(()=>$('#diary-title').focus({preventScroll:true}),350);
     });
     // Archive: unlocked cards have full artwork & literary context; locked entries do not expose text.
@@ -3637,9 +3645,6 @@ html[lang="ja"] button,html[lang="ja"] input,html[lang="ja"] textarea,html[lang=
     // Initialize without presuming the user's emotion.
     registerStaticTranslations();
     $$('[data-mood]').forEach(el=>{el.classList.remove('selected');el.setAttribute('aria-pressed','false')});
-    $('#mood-confirm').disabled=true;
-    $('#selected-mood').hidden=true;
-    $('#mood-status').textContent=T('선택한 감정을 확인한 다음 카드 받기 화면으로 넘어가요.','気持ちを選び、確認するとカードを引く画面へ進みます。');
     renderEntries();renderArchive();updateStats();
     applyLanguage(currentLang);
     // Community feature intentionally disabled in the streamlined edition.
@@ -5531,29 +5536,37 @@ html[lang="ja"] #view-demo .control-panel h3{font-size:clamp(22px,5.5vw,31px)}
 @media(max-width:730px){#ritual-page .result-top .waka-heart-button{width:42px;height:42px;flex-basis:42px}.waka-favorite-filter{font-size:12px;padding:8px 10px}.waka-favorite-mark{width:24px;height:24px;font-size:16px;top:5px;right:5px}}
 @media(prefers-reduced-motion:reduce){.waka-heart-button{transition:none}}
 </style>
-<script>const rules=[['설렘',/기대|설레|설렘|두근|楽しみ|わくわく|期待/gi],['희망',/새\s*(생활|출발|시작)|도전|희망|新生活|挑戦|希望/gi],['그리움',/그리[워움]|보고\s*싶|가족.{0,12}(떨어|멀리)|고향|懐かし|恋しい|会いたい|家族.{0,12}離|故郷/gi],['외로움',/외로|혼자|쓸쓸|寂し|さびし|孤独|一人/gi],['불안',/불안|걱정|긴장|두렵|不安|心配|緊張|怖い/gi],['슬픔',/슬프|슬퍼|슬픔|눈물|울었|실망|悲し|涙|泣い|失望/gi],['행복',/행복|기쁘|기뻐|기뻤|즐거|좋았|嬉し|うれし|楽しか|幸せ/gi],['평온',/평온|편안|차분|산책|穏やか|落ち着|散歩|静か/gi]];
-const topics=[['separation',/가족|고향|이별|떨어|유학|멀리|家族|故郷|別れ|離れ|留学/],['new',/새\s*(생활|출발|시작)|도전|유학|新生活|挑戦|留学/],['friend',/친구|友達|友人/],['place',/고향|옛날|추억|故郷|思い出|昔/],['nature',/산책|꽃|달|풍경|散歩|花|月|景色/],['love',/연애|사랑|짝사랑|恋|好きな人/]];
-const links=[[11,['그리움','외로움'],['separation','place'],'멀리서 고향의 달을 떠올리는 작품입니다.','遠く離れた地で故郷の月を思い出す歌です。','春日なる 三笠の山に'],[12,['그리움','희망','설렘','외로움'],['separation','new'],'떠나는 사람이 기다리는 이에게 돌아오겠다고 말합니다. 새로운 시작 자체보다 이별과 재회의 기대를 연결합니다.','旅立つ人が待つ人に帰ると伝える歌です。新生活そのものではなく、別れと再会への期待に重ねます。','まつとし聞かば 今帰り来む'],[17,['그리움'],['place'],'옛 고향의 꽃향기가 기억을 불러옵니다.','昔の故郷の花の香りが記憶を呼び起こします。','ふるさとは 花ぞ昔の 香に匂ひける'],[19,['그리움','외로움'],['friend'],'오랜만의 만남이 짧게 끝나는 아쉬움을 달에 빗댑니다.','久しぶりの再会の短さを月に重ねます。','めぐり逢ひて'],[38,['희망','그리움'],['separation','love'],'갈라진 물줄기처럼 헤어져도 재회를 바랍니다.','分かれた流れのように、再会を願う歌です。','われても末に 逢はむとぞ思ふ'],[43,['외로움'],['friend'],'옛 친구가 없는 외로움을 소나무에 빗댑니다.','昔の友がいない寂しさを松に重ねます。','松も昔の 友ならなくに'],[62,['불안'],['love'],'노를 잃어 갈 곳을 모르는 뱃사람처럼, 사랑의 앞날을 알 수 없다고 노래합니다.','櫂を失い行き先が分からない舟人に、恋の行方を見通せない心を重ねます。','ゆくへも知らぬ 恋の道かも'],[75,['평온'],['nature'],'새벽 강 안개가 걷히며 드러나는 풍경입니다.','明け方の川霧が晴れて現れる景色です。','宇治の川霧'],[1,['설렘','행복'],[],'아름다운 순간이 더 머물기를 바랍니다.','美しい瞬間が長く続くことを願います。','しばしとどめむ'],[23,['슬픔'],[],'달을 보며 여러 가지 슬픔을 떠올립니다.','月を見てさまざまな悲しみを感じる歌です。','千々に物こそ 悲しけれ'],[60,['행복'],['nature'],'궁중에 핀 겹벚꽃의 아름다움을 노래합니다.','宮中の八重桜の美しさを詠みます。','八重桜 けふ九重に にほひぬるかな']];
-links.push(...[[2, ["설렘", "그리움"], ["love"], "흐르는 미나노강이 깊은 소를 이루듯, 쌓여 깊어진 사랑을 노래합니다.", "男女川が深い淵を作るように、積もって深くなった恋心を詠みます。", "恋ぞつもりて 淵となりける"], [7, ["설렘", "불안"], ["love"], "숨긴 사랑이 얼굴에 드러나는 순간을 노래합니다.", "隠した恋が顔に出る瞬間を詠みます。", "忍ぶれど 色に出でにけり"], [15, ["그리움", "슬픔"], ["wait", "love"], "오겠다는 말을 믿고 새벽까지 기다리는 노래입니다.", "来るという言葉を信じて明け方まで待つ歌です。", "今来むと 言ひしばかりに"], [21, ["슬픔", "외로움"], ["nature"], "가을 산의 사슴 울음에 슬픔을 느낍니다.", "秋の山の鹿の声に悲しみを感じます。", "秋は悲しき"], [22, ["슬픔", "그리움"], ["place", "time"], "꽃빛의 변화에 지나가는 세월을 겹쳐 봅니다.", "花の色の変化に過ぎゆく歳月を重ねます。", "花の色は うつりにけりな"], [25, ["슬픔", "불안"], ["love", "conflict"], "만남 이후의 원망을 돌아보는 노래입니다.", "出会いの後の恨みを振り返る歌です。", "人をも身をも 恨みざらまし"], [28, ["외로움", "슬픔"], ["wait", "sleep"], "홀로 잠드는 밤이 길게 느껴지는 마음입니다.", "一人で眠る夜が長く感じられる心です。", "ひとり寝る夜の"], [31, ["희망", "설렘", "그리움"], ["new", "separation", "travel"], "오사카 고개(逢坂)의 관문에서 떠나는 사람도 돌아오는 사람도 거듭 헤어지는 모습을 노래합니다.", "逢坂の関で、行く人も帰る人も別れを重ねる姿を詠みます。", "行くも帰るも 別れつつ"], [32, ["행복", "희망"], ["care", "nature"], "소중한 사람을 위해 봄나물을 뜯는 모습입니다.", "大切な人のために春の若菜を摘む姿です。", "君がため 春の野に出でて"], [33, ["희망", "평온"], ["travel", "nature"], "여행길의 단풍을 예물로 삼는 노래입니다.", "旅先の紅葉を供え物にする歌です。", "手向山 紅葉の錦"], [35, ["희망", "그리움"], ["achievement", "time"], "폭포 소리는 사라져도 이름은 남는다고 노래합니다.", "滝の音が消えても名は残ると詠みます。", "名こそ流れて なほ聞こえけれ"], [40, ["희망"], ["care"], "세상 사람들을 감싸 주고 싶은 마음을 표현합니다.", "世の人々を包みたい心を表します。", "うき世の民に おほふかな"], [42, ["외로움"], ["nature", "separation"], "찾아오는 사람이 끊긴 겨울 산골의 쓸쓸함입니다.", "訪れる人が途絶えた冬の山里の寂しさです。", "冬ぞさびしさ まさりける"], [44, ["외로움"], ["nature", "wait"], "사람은 오지 않아도 가을은 찾아오는 적막한 집입니다.", "人は来なくても秋は訪れる寂しい家です。", "人こそ見えね 秋は来にけり"], [46, ["외로움", "슬픔"], ["nature"], "집 밖에서도 쓸쓸함이 이어지는 가을 저녁입니다.", "外に出ても寂しさが続く秋の夕暮れです。", "いづこも同じ 秋の夕暮れ"], [49, ["외로움"], ["sleep"], "서리 내린 밤 홀로 잠드는 모습을 노래합니다.", "霜の夜に一人で眠る姿を詠みます。", "ひとりかも寝む"], [51, ["행복", "평온"], ["nature", "new"], "봄에서 여름으로 바뀌는 풍경을 발견합니다.", "春から夏へ移る景色を見つけます。", "春過ぎて 夏来にけらし"], [52, ["행복", "평온"], ["travel", "nature"], "여행길에서 바라본 후지산의 눈을 노래합니다.", "旅先から眺めた富士の雪を詠みます。", "富士の高嶺に 雪は降りつつ"], [53, ["행복", "설렘"], ["nature"], "단풍이 강을 붉게 물들이는 놀라운 풍경입니다.", "紅葉が川を赤く染める驚きの景色です。", "からくれなゐに 水くくるとは"], [57, ["평온", "그리움"], ["nature", "time"], "온화한 봄날에도 꽃이 흩날리는 순간을 바라봅니다.", "穏やかな春の日に散る花を見つめます。", "光のどけき 春の日に"], [64, ["불안", "그리움"], ["love", "conflict"], "말로 전하지 못한 사랑을 타오르는 풀에 비유합니다.", "伝えられない恋を燃える草に重ねます。", "燃ゆる思ひを"], [67, ["불안", "슬픔"], ["love", "conflict"], "마음을 정리한다는 말을 직접 전하고 싶어 합니다.", "恋を断つ言葉を直接伝えたいと願います。", "人づてならで 言ふよしもがな"], [70, ["불안"], ["love", "conflict"], "상대의 마음이 오래갈지 모르는 불확실함입니다.", "相手の心が続くか分からない不安です。", "長からむ 心も知らず"], [73, ["평온"], ["rest"], "도읍 밖에서 조용히 살아가는 모습을 노래합니다.", "都の外で静かに暮らす姿を詠みます。", "わが庵は 都のたつみ"], [77, ["평온"], ["nature", "rest"], "저녁 논을 스치는 가을바람을 느끼는 노래입니다.", "夕方の田を渡る秋風を感じる歌です。", "秋風ぞ吹く"], [78, ["평온", "행복"], ["travel", "nature"], "바다의 흰 파도와 하늘의 구름이 이어지는 풍경입니다.", "白波と空の雲がつながるような景色です。", "雲居にまがふ 沖つ白波"], [79, ["평온"], ["nature", "rest"], "구름 사이 맑은 달빛을 바라보는 노래입니다.", "雲間の澄んだ月光を眺める歌です。", "影のさやけさ"]]);
-topics.push(["wait",/기다|약속|待つ|待っ|約束/],["sleep",/잠|眠|寝/],["travel",/여행|여행지|旅|旅行/],["time",/세월|시간|지난날|歳月|時間|昔/],["care",/도와|챙겨|응원|助け|支え|応援/],["conflict",/다퉜|싸웠|갈등|喧嘩|けんか/],["achievement",/합격|성공|수상|성과|合格|成功|受賞/],["rest",/휴식|쉬었|쉬고|休憩|休ん/]);
-function analyzeSentence(raw){const x=raw.normalize('NFKC').toLowerCase();if(/죽고\s*싶|자살|자해|목숨을\s*끊|死にたい|自殺|自傷|消えたい/.test(x))return {crisis:true};const moods=rules.filter(([k,r])=>[...x.matchAll(r)].some(m=>{const after=x.slice(m.index+m[0].length,m.index+m[0].length+18);return !/^(?:하|하지|하지는|하진|스럽지|되지는|되지|이|은|는|도|が|は|では|じゃ|で|く|くは|に|\s)*(?:않|아니|없|ない|ありません|なかった)/.test(after)&&!/안\s*$/.test(x.slice(Math.max(0,m.index-8),m.index))})).map(r=>r[0]);const ts=topics.filter(t=>t[1].test(x)).map(t=>t[0]);if(!moods.length)return {moods,ts};const ranked=links.map(l=>({l,score:l[1].filter(m=>moods.includes(m)).length*3+l[2].filter(t=>ts.includes(t)).length*4})).filter(o=>o.l[1].some(m=>moods.includes(m))&&o.score>=3).sort((a,b)=>b.score-a.score);if(!ranked.length)return {moods,ts};const l=ranked[0].l;return {moods,ts,link:l,card:byId.get(l[0]),alternatives:ranked.slice(0,3).map(o=>o.l)};}
-function reasonFor(r){if(r?.card && r?.link && !r.card.original.replace(/\s/g,'').includes(String(r.link[5]).replace(/\s/g,'')))return '';return T('감지된 감정: '+r.moods.join(' · ')+'\n','検出した感情：'+r.moods.map(moodLabel).join('・')+'\n')+'「'+r.link[5]+'」\n'+T(r.link[3],r.link[4]);}
-function sentenceStart(r){pendingRecommendation=r;currentNote='';selectMood(r.card.tag);$('#sentence-input').value='';$('#sentence-status').replaceChildren();showRitual();}
-$('#sentence-go').onclick=()=>{const r=analyzeSentence($('#sentence-input').value);const st=$('#sentence-status');if(r.crisis){$('#sentence-input').value='';st.textContent=T('지금은 안전이 먼저입니다. 믿을 수 있는 사람에게 연락하고, 즉각적인 위험이면 112 또는 119에 연락하세요.','今は安全を優先してください。信頼できる人や現地の緊急窓口に連絡してください。');return;}if(!r.card){st.textContent=T('판단하기 어려워요. 아래 감정을 선택하거나 무작위 감상을 이용해 주세요.','判断が難しいため、下の感情選択かランダム鑑賞をお試しください。');return;}st.replaceChildren();const heading=document.createElement('p');heading.textContent=T('감지된 감정: ','検出した感情：')+r.moods.map(moodLabel).join(' · ');st.append(heading);for(const l of r.alternatives){const w=byId.get(l[0]);const b=document.createElement('button');b.type='button';b.className='btn';b.style.cssText='display:block;width:100%;margin:8px 0;white-space:normal;text-align:left';b.textContent=w.author+' · 「'+l[5]+'」 — '+T(l[3],l[4]);b.onclick=()=>{st.replaceChildren();sentenceStart({...r,link:l,card:w});};st.append(b);}};
-$('#sentence-random').onclick=()=>sentenceStart({card:randomChoice(wakaDatabase.filter(w=>w.deckId<=80&&w.deckId!==66))});
-const opt=document.createElement('option');opt.value='작품순';$('#archive-filter').append(opt);function v2Labels(){const ja=currentLang==='ja';$('#sentence-label').textContent=ja?'今日は、どんな一日でしたか？':'오늘, 어떤 하루를 보내셨나요?';$('#sentence-input').placeholder=ja?'今日の出来事を一、二文で書いてください。':'오늘 있었던 일을 한두 문장으로 적어 주세요.';$('#sentence-privacy').textContent=ja?'文章にある言葉を手がかりに和歌を選びます。入力は保存されません。':'문장 속 표현을 기준으로 추천해요. 입력한 문장은 저장하지 않아요.';$('#sentence-go').textContent=ja?'文章から和歌を探す':'문장으로 와카 만나기';$('#sentence-random').textContent=ja?'ランダム鑑賞':'무작위 감상';opt.textContent=ja?'作品番号順（100首閲覧）':'작품 번호순 (100수 열람)';}v2Labels();new MutationObserver(v2Labels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-</script>
+<script src="recommend-local.js"></script>
+<script src="recommend-ui.js"></script>
+<style id="waka-one-recommendation">
+#recommend-form h1{font:700 clamp(24px,5vw,40px)/1.35 var(--serif);color:#5c314e;margin:0 0 17px}
+#recommend-input{width:100%;display:block;min-height:110px;resize:vertical}
+#recommend-input[aria-invalid="true"]{border-color:#9d3455}
+#recommend-count{margin:5px 0;color:#77505e;text-align:right;font-size:.85rem}
+#recommend-privacy,#recommend-status,#recommend-support p{margin:8px 0 0;color:#5e4855;font-size:.85rem;line-height:1.65}
+#recommend-status:empty{display:none}
+#recommend-recovery{margin-top:18px;padding-top:14px;border-top:1px solid #e2bfc9}
+#recommend-mood-label,#recommend-support h2{margin:0 0 8px;color:#5c314e;font-size:1rem}
+#recommend-recovery .mood-list{margin-bottom:10px}
+#recommend-random{min-height:44px}
+#recommend-support{margin-top:14px;padding:14px;border:1px solid #dba9b9;border-radius:12px;background:#fff6f9}
+.waka-recommend-reason h3{margin:0 0 8px;font-size:1rem}
+.waka-recommend-reason p{margin:0;line-height:1.8}
+#recommend-reason[hidden],#recommend-support[hidden],#recommend-recovery[hidden],#random-reading-label[hidden]{display:none!important}
+</style>
 <script id="waka-complete-100-ui">
 (function(){
+ const worksOption=document.createElement('option');worksOption.value='작품순';
+ document.querySelector('#archive-filter').append(worksOption);
  const collect=document.createElement('button');collect.id='waka-literature-collect';collect.type='button';collect.className='btn btn-primary';collect.hidden=true;document.querySelector('#detail-number').insertAdjacentElement('afterend',collect);
  const originalDetail=renderArchiveDetailLocalized;
  renderArchiveDetailLocalized=function(w){originalDetail(w);collect.hidden=owned(w)||activeFilter!=='작품순';collect.textContent=T('이 작품을 읽고 도감에 담기','この歌を読んで図鑑に登録');};
  collect.addEventListener('click',()=>{const w=detailWaka;if(!w||owned(w)||activeFilter!=='작품순')return;collection.owned.push(w.deckId);collection.records.unshift({id:w.deckId,mood:w.tag,note:'',createdAt:new Date().toISOString()});storeCollection();updateStats();renderArchive();renderArchiveDetailLocalized(w);notify(T('와카를 도감에 담았어요.','和歌を図鑑に登録しました。'));});
  function editionLabels(){
+  worksOption.textContent=T('작품 번호순 (100수 열람)','作品番号順（100首閲覧）');
   document.querySelectorAll('[data-edition-label]').forEach(e=>e.textContent=T('小倉百人一首 · 전 100수 완전 수록','小倉百人一首 · 全100首収録'));
   document.querySelectorAll('[data-mood]').forEach(e=>{const small=e.querySelector('small');if(small){const n=wakaDatabase.filter(w=>w.tag===e.dataset.mood).length;small.textContent=T(`${n}수 수록`,`${n}首収録`);}});
   const opt=document.querySelector('#archive-filter option[value="전체"]');if(opt)opt.textContent=T('모든 카드 (100)','すべてのカード（100）');
-  const helper=document.querySelector('#view-demo .control-panel .helper');if(helper)helper.textContent=T('오늘의 이야기를 적거나 감정을 골라, 내 마음에 어울리는 고전 와카를 만나 보세요.','今日の出来事を書いたり気持ちを選んだりして、心に寄り添う古典和歌を見つけてみましょう。');
   const notice=document.querySelector('.archive-explainer');if(notice)notice.textContent=T('작품 번호순으로 100수를 모두 읽을 수 있어요.','作品番号順で全100首を読めます。');
   if(detailWaka&&document.querySelector('#card-detail-dialog').open)collect.textContent=T('이 작품을 읽고 도감에 담기','この歌を読んで図鑑に登録');
  }
