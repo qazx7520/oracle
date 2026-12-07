@@ -1,18 +1,13 @@
 'use strict';
 
 (() => {
-  const nav = document.querySelector('.site-header .nav');
+  const home = document.querySelector('.site-header [data-plaza-link=nav]');
   const actions = document.querySelector('#interpretation .result-actions');
-  if (!nav || !actions) return;
-  function link(parent, style, result) {
-    const anchor = document.createElement('a');
-    anchor.className = style;
-    anchor.dataset.plazaLink = result ? 'result' : 'nav';
-    parent.append(anchor);
-    return anchor;
-  }
-  const home = link(nav, 'nav-btn', false);
-  const result = link(actions, 'btn btn-small btn-outline', true);
+  if (!home || !actions) return;
+  const result = document.createElement('a');
+  result.className = 'btn btn-small btn-outline';
+  result.dataset.plazaLink = 'result';
+  actions.append(result);
   const localize = () => {
     const japanese = document.documentElement.lang === 'ja';
     const url = new URL('plaza/', document.baseURI);

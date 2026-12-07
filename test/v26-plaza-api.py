@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/"plaza"))
 from server import API, Site, catalog
-from store import Store
+from store import DAY, Store, now
 
 
 class Plaza(unittest.TestCase):
@@ -149,6 +149,26 @@ class Plaza(unittest.TestCase):
         with self.store.connect() as db:
             for table in ("posts","replies","empathy","notices"):
                 self.assertEqual(db.execute(f"SELECT count(*) FROM {table}").fetchone()[0],0)
+
+    def test_dates_pagination_and_operator_restriction(self):
+        target = self.create()
+        with self.store.connect() as db:
+            uid=self.store.user(db,self.alice.removeprefix("waka_plaza="))["id"]
+            db.executemany("""INSERT INTO posts(id,owner,title,body,kind,mood,lang,visibility,allow_replies,created,updated)
+                 VALUES(?,?,?,'기록','','','ko','public',1,?,?)""",
+                 [(secrets.token_hex(16),uid,str(order),now(),now()) for order in range(15)])
+        first=self.request("posts?lang=ko",self.bob)[0]
+        second=self.request("posts?before="+first["next"],self.bob)[0]
+        self.assertEqual((len(first["items"]),len(second["items"]),second["next"]),(12,4,None))
+        self.assertFalse({item["id"] for item in first["items"]}&{item["id"] for item in second["items"]})
+        self.assertEqual(self.request(f"posts?mode=mine&from={now()-2*DAY}&to={now()-DAY}",self.alice)[0]["items"],[])
+        self.request(f"posts/{target}/report",self.bob,"POST",{"reason":"threat"})
+        record=self.request("moderation",self.moderator)[0]["items"][0]
+        self.request("moderation/"+record["id"],self.moderator,"POST",{"action":"restrict"})
+        self.request("posts",self.alice,status=403)
+        self.request(f"posts/{target}",self.bob,status=404)
+        self.request("me",self.alice,"DELETE",{"confirm":True})
+        self.request("me",self.alice,status=401)
 
     def test_payload_and_idempotency(self):
         public_id = self.create(body="<img src=x onerror=alert(1)>\n슬픔을 적습니다")

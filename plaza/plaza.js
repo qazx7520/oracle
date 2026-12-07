@@ -16,6 +16,7 @@ const copy = {
   public:['공개','公開'], liked:['공감한 글','共感した投稿'], moderation:['신고 관리','通報管理'], more:['더 보기','もっと見る'],
   all:['전체','すべて'], optional:['선택 안 함','指定しない'], poem:['시','詩'], diary:['일기','日記'], short:['짧은 문장','短い言葉'], reflection:['와카 감상','和歌の感想'], free:['자유로운 글','自由な投稿'],
   '설렘':['설렘','ときめき'],'그리움':['그리움','恋しさ'],'슬픔':['슬픔','悲しみ'],'희망':['희망','希望'],'외로움':['외로움','寂しさ'],'행복':['행복','喜び'],'불안':['불안','不安'],'평온':['평온','安らぎ'],
+  date:['기록 날짜','記録の日付'],
   account:['계정 및 기록 관리','アカウントと記録の管理'], accountHint:['로그아웃하거나 브라우저 데이터를 지우면 같은 익명 계정으로 다시 접속할 수 없습니다.','ログアウトやブラウザーのデータ削除をすると、同じ匿名アカウントには戻れません。'],
   logout:['로그아웃','ログアウト'], deleteAccount:['계정 및 기록 삭제','アカウントと記録を削除'], confirmAccount:['계정과 모든 광장 기록을 삭제할까요?','アカウントと広場の記録を削除しますか？'],
   guidelines:['마음광장을 이용하기 전에','広場をご利用になる前に'], privacy:['개인정보를 올리지 말아 주세요. 신고 사유에는 괴롭힘, 위협, 개인정보 노출 등이 있습니다.','個人情報の投稿はお控えください。嫌がらせ、脅し、個人情報の公開などは通報できます。'],
@@ -332,8 +333,17 @@ async function load(append=false) {
   const mod=state.mode==='moderation';
   $('#feed-title').textContent=t(state.mode);
   $('#filters').hidden=mod;
+  const mine=state.mode==='mine'||state.mode==='private';
+  $('#date-label').hidden=!mine;
   for (const button of modeButtons) button.setAttribute('aria-pressed',String(button.dataset.mode===state.mode));
   const filters=new URLSearchParams({mode:state.mode,kind:$('#kind-filter').value,lang:$('#lang-filter').value});
+  const date=$('#date-filter').value;
+  if(mine&&date){
+    const day=new Date(date+'T00:00:00');
+    filters.set('from',day.valueOf());
+    day.setDate(day.getDate()+1);
+    filters.set('to',day.valueOf());
+  }
   if (append&&state.next) filters.set('before',state.next);
   try {
     const result=await api(mod?'moderation':'posts?'+filters,'GET',undefined,feedRequest.signal);
@@ -431,7 +441,7 @@ $('#delete-account').addEventListener('click',event=>busy(event.currentTarget,as
   clearSession();
   say('saved');
 }));
-for(const selector of ['#kind-filter','#lang-filter']) $(selector).addEventListener('change',()=>load());
+for(const selector of ['#kind-filter','#lang-filter','#date-filter']) $(selector).addEventListener('change',()=>load());
 for(const button of modeButtons) button.addEventListener('click',()=>{state.mode=button.dataset.mode;load();});
 document.querySelectorAll('[data-lang]').forEach(button=>button.addEventListener('click',()=>{
   state.lang=button.dataset.lang;

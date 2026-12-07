@@ -48,7 +48,7 @@
       </nav>
       <section aria-labelledby="feed-title">
         <h2 id="feed-title"></h2>
-        <div id="filters" class="controls"><label><span data-t="kind">글 유형</span><select id="kind-filter"></select></label><label><span data-t="language">글의 언어</span><select id="lang-filter"><option value="" data-t="all">전체</option><option value="ko">한국어</option><option value="ja">日本語</option></select></label></div>
+        <div id="filters" class="controls"><label><span data-t="kind">글 유형</span><select id="kind-filter"></select></label><label><span data-t="language">글의 언어</span><select id="lang-filter"><option value="" data-t="all">전체</option><option value="ko">한국어</option><option value="ja">日本語</option></select></label><label id="date-label" hidden><span data-t="date">기록 날짜</span><input id="date-filter" type="date"></label></div>
         <div id="feed"></div><button type="button" id="more" data-t="more" hidden>더 보기</button>
       </section>
       <details class="paper"><summary data-t="account">계정 및 기록 관리</summary><p data-t="accountHint">로그아웃하거나 브라우저 데이터를 지우면 같은 익명 계정으로 다시 접속할 수 없습니다.</p><div class="row"><button type="button" id="logout" data-t="logout">로그아웃</button><button type="button" id="delete-account" data-t="deleteAccount">계정 및 기록 삭제</button></div></details>

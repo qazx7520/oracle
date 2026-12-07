@@ -201,6 +201,12 @@ class Store:
             if value:
                 clause += f" AND p.{column}=?"
                 args.append(value)
+        start, end = query.get("from",""), query.get("to","")
+        if start or end:
+            require(mode in ("mine","private") and re.fullmatch(r"[0-9]{1,14}",start)
+                    and re.fullmatch(r"[0-9]{1,14}",end) and 0<int(end)-int(start)<=2*DAY)
+            clause += " AND p.created>=? AND p.created<?"
+            args.extend((int(start),int(end)))
         cursor, values = self.cursor(query,"p")
         rows = db.execute(f"""SELECT p.*,u.nickname,u.suspended FROM posts p JOIN users u ON u.id=p.owner
                             WHERE {clause}{cursor} ORDER BY p.created DESC,p.id DESC LIMIT ?""",
