@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>마음광장 · 和歌みくじ</title>
+  <link rel="stylesheet" href="plaza.css">
+  <script defer src="plaza.js"></script>
+</head>
+<body>
+  <header><a id="home" href="../">和 · 和歌みくじ</a><div class="row" aria-label="언어 · 言語"><button type="button" data-lang="ko">한국어</button><button type="button" data-lang="ja">日本語</button></div></header>
+  <main>
+    <section class="hero"><h1 data-t="title">마음광장</h1><p data-t="intro">천 년 전 누군가가 남긴 와카가 오늘의 우리에게 위로를 전하듯, 오늘 우리가 남긴 한 문장도 누군가에게 작은 위로가 될 수 있습니다.</p></section>
+    <p id="notice" role="status" aria-live="polite"></p>
+    <section id="gate" class="paper" hidden>
+      <h2 data-t="inviteTitle">초대 코드로 들어가기</h2><p data-t="inviteHint">운영자에게 받은 일회용 코드로 참여해 주세요.</p>
+      <form id="login"><label><span data-t="inviteLabel">초대 코드</span><input name="invite" type="password" required autocomplete="off" maxlength="43"></label><button class="primary" data-t="enter">들어가기</button></form>
+    </section>
+    <div id="plaza" hidden>
+      <div class="row section-tools"><button type="button" class="primary" id="compose" data-t="write">마음 남기기</button><button type="button" id="refresh" data-t="refresh">새 글 확인</button></div>
+      <section id="editor" class="paper" hidden>
+        <h2 id="editor-heading" data-t="prompt">오늘 무슨 일이 있었나요?</h2>
+        <form id="post-form">
+          <label><span data-t="nickname">닉네임</span><input name="nickname" maxlength="24"></label>
+          <label><span data-t="optionalTitle">제목 (선택)</span><input name="title" maxlength="100"></label>
+          <label><span data-t="body">본문</span><textarea name="body" rows="7" aria-describedby="count" required></textarea><small id="count"></small></label>
+          <div class="controls">
+            <label><span data-t="kind">글 유형</span><select name="kind"></select></label>
+            <label><span data-t="mood">감정 (선택)</span><select name="mood"></select></label>
+            <label><span data-t="scope">공개 범위</span><select name="visibility"></select></label>
+            <label><span data-t="language">글의 언어</span><select name="lang"><option value="ko">한국어</option><option value="ja">日本語</option></select></label>
+          </div>
+          <p data-t="scopeHint">공개를 선택하면 초대받은 이용자에게 글이 보입니다. 나만 보기는 작성자만 열 수 있습니다.</p>
+          <label class="check"><input name="allowReplies" type="checkbox" checked> <span data-t="allow">응원의 한마디 허용</span></label>
+          <label id="attachment" class="check" hidden><input name="attach" type="checkbox"> <span data-t="attach">이 와카를 함께 담기</span><span id="card-name"></span></label>
+          <p id="card-warning" data-t="cardUnavailable" hidden>이 와카는 공개 글에 첨부할 수 없습니다.</p>
+          <p id="private-warning" data-t="privateChange" hidden>나만 보기로 바꾸면 이 글에 달린 공감과 응원이 삭제됩니다.</p>
+          <div class="row"><button class="primary" data-t="save">저장하기</button><button type="button" id="cancel" data-t="cancel">닫기</button></div>
+        </form>
+      </section>
+      <nav class="row tabs" aria-label="마음광장 · こころの広場">
+        <button type="button" data-mode="feed" data-t="feed">광장</button>
+        <button type="button" data-mode="mine" data-t="mine">나의 마음</button>
+        <button type="button" data-mode="private" data-t="private">나만 보기</button>
+        <button type="button" data-mode="liked" data-t="liked">공감한 글</button>
+        <button type="button" data-mode="moderation" data-t="moderation" hidden>신고 관리</button>
+      </nav>
+      <section aria-labelledby="feed-title">
+        <h2 id="feed-title"></h2>
+        <div id="filters" class="controls"><label><span data-t="kind">글 유형</span><select id="kind-filter"></select></label><label><span data-t="language">글의 언어</span><select id="lang-filter"><option value="" data-t="all">전체</option><option value="ko">한국어</option><option value="ja">日本語</option></select></label></div>
+        <div id="feed"></div><button type="button" id="more" data-t="more" hidden>더 보기</button>
+      </section>
+      <details class="paper"><summary data-t="account">계정 및 기록 관리</summary><p data-t="accountHint">로그아웃하거나 브라우저 데이터를 지우면 같은 익명 계정으로 다시 접속할 수 없습니다.</p><div class="row"><button type="button" id="logout" data-t="logout">로그아웃</button><button type="button" id="delete-account" data-t="deleteAccount">계정 및 기록 삭제</button></div></details>
+    </div>
+    <details class="paper"><summary data-t="guidelines">마음광장을 이용하기 전에</summary>
+      <p data-t="privacy">개인정보를 올리지 말아 주세요. 신고 사유에는 괴롭힘, 위협, 개인정보 노출 등이 있습니다.</p>
+      <p data-t="policy">게시글의 권리는 작성자에게 있습니다. 공개를 선택하면 베타 참여자에게 표시되며, 광고 개인화와 AI 학습에 쓰이지 않습니다. 이 탭에 보관한 초안은 저장에 성공하거나 로그아웃하면 지워집니다.</p>
+      <p data-t="help">긴급한 위험이 있다면 가까운 응급실이나 현지 응급 서비스에 연락해 주세요.</p>
+      <a id="official-help" rel="noreferrer" href="https://www.mentalhealth.go.kr/portal/main/index.do">국가정신건강정보포털</a>
+    </details>
+  </main>
+</body>
+</html>

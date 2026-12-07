@@ -1,0 +1,5 @@
+.site-header a[data-plaza-link] {display:inline-grid;align-items:center;min-height:44px;text-decoration:none;text-align:center;}
+@media (max-width:730px) {
+  .site-header .nav:has([data-plaza-link]) {grid-template-columns:repeat(4,minmax(0,1fr)) !important;}
+  .site-header .nav:has([data-plaza-link]) .nav-btn {padding-inline:4px !important;}
+}

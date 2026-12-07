@@ -1,0 +1,10 @@
+{
+  "name": "waka-kokoro-plaza",
+  "version": "2.6.0",
+  "private": true,
+  "scripts": {
+    "test": "python3 test/v26-static.py && python3 test/v26-plaza-api.py",
+    "test:browser": "node test/v26-browser.cjs",
+    "test:gateway": "python3 test/v26-beta-infra.py"
+  }
+}
