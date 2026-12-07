@@ -9,10 +9,30 @@
     node.href=new URL((japanese?'ja/':'')+route,document.baseURI);
     node.textContent=japanese?ja:ko;
   };
+  const shortcutLabels=document.querySelectorAll('[data-shortcut-ja]');
+  document.getElementById('launch-read-works')?.addEventListener('click',()=>{
+    const filter=document.getElementById('archive-filter');
+    if(!filter)return;
+    filter.value='작품순';
+    filter.dispatchEvent(new Event('change',{bubbles:true}));
+  });
   const localeLinks=()=>{
     link('launch-library','waka/','전체 작품','作品一覧');
     link('launch-guide','guide/','서비스 안내','サービス情報');
-    link('launch-plaza','plaza/','마음광장','こころの広場');
+    const japanese=document.documentElement.lang==='ja';
+    const beta=document.body.hasAttribute('data-plaza-beta');
+    const plazaUrl=new URL(japanese?(beta?'plaza/?lang=ja':'ja/plaza/'):'plaza/',document.baseURI);
+    const nav=document.getElementById('launch-plaza');
+    if(nav){
+      nav.href=plazaUrl;
+      nav.textContent=japanese?'こころの広場':'마음광장';
+    }
+    const shortcut=document.getElementById('launch-plaza-shortcut');
+    if(shortcut)shortcut.href=plazaUrl;
+    for(const node of shortcutLabels){
+      const label=japanese?node.dataset.shortcutJa:node.dataset.shortcutKo;
+      if(node.textContent!==label)node.textContent=label;
+    }
     link('launch-home-library','waka/','전체 작품 읽기','作品一覧を読む');
   };
   function workLink({target,number}){
@@ -33,5 +53,10 @@
     }
   };
   localeLinks();
+  const card=new URL(location.href).searchParams.get('view-card');
+  if(card&&/^[0-9]{1,3}$/.test(card)&&byId.has(Number(card))){
+    switchTab('collection');
+    openArchiveCard(byId.get(Number(card)));
+  }
   new MutationObserver(localize).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
