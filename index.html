@@ -3,7 +3,7 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;self&#39; &#39;sha256-sXR1BuDNZWKeECC58jgbsgkrZpG9B+q/WMY/ZCS+1MI=&#39; &#39;sha256-mDG6oFN0KDh7VX0v4XYQaLMjMphVdzsQT40ZX0+ooSM=&#39; &#39;sha256-E6XaB94xkox6dnetkeoi+Io4HOHPiLJGhgNu0k9my6M=&#39; &#39;sha256-tssbxYnN/EOyATz7wEYgQulWnNTpbaczy7JTmzTEjz4=&#39; &#39;sha256-xe9CiowpkNOQb7PwNdp6OCM7LmMvKB+emyTZkiGSuts=&#39; &#39;sha256-2KDnBcqOYpF5Bd7xCL4QzNYuifmc/yTHAasYEEKhaCU=&#39; &#39;sha256-l8sEktoktPOCEyXvvOJGbA+/bpIj/qgsBsJWOATFBeE=&#39; &#39;sha256-e9e8KuAGKKXXTYZcJbQRsJ7knR/evVCh8f3qCcMemsw=&#39; &#39;sha256-ZAcw3zcDgvHs08Fhuc7B6XF9BV+LAV/gge6zhzmqaGE=&#39; &#39;sha256-71bb5MIefqdCgHCNjb8OphuAvsLjCJu7x6/l1qxWZtM=&#39; &#39;sha256-boAl4ldZiOvmN0urdP+gwCH+WIWZtQN3BFFNex42IMo=&#39; &#39;sha256-48VTREB0IHLKFJBU3AAMmNtMEp3lfo3zzuPmKADRxhc=&#39; &#39;sha256-XBEJdukO0vd3p1HL36cIHxEdk3LL4uUAkGO3Gcqw4ik=&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39; https://fonts.googleapis.com; font-src &#39;self&#39; https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src &#39;self&#39; data: blob:; media-src &#39;self&#39; blob:; connect-src &#39;self&#39;; base-uri &#39;self&#39;; form-action &#39;self&#39;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;self&#39; &#39;sha256-sXR1BuDNZWKeECC58jgbsgkrZpG9B+q/WMY/ZCS+1MI=&#39; &#39;sha256-mDG6oFN0KDh7VX0v4XYQaLMjMphVdzsQT40ZX0+ooSM=&#39; &#39;sha256-E6XaB94xkox6dnetkeoi+Io4HOHPiLJGhgNu0k9my6M=&#39; &#39;sha256-tssbxYnN/EOyATz7wEYgQulWnNTpbaczy7JTmzTEjz4=&#39; &#39;sha256-gbshabDxKc/Sp1sJ5JExh9CLufcaXS9KJAmEog/uR74=&#39; &#39;sha256-2KDnBcqOYpF5Bd7xCL4QzNYuifmc/yTHAasYEEKhaCU=&#39; &#39;sha256-l8sEktoktPOCEyXvvOJGbA+/bpIj/qgsBsJWOATFBeE=&#39; &#39;sha256-e9e8KuAGKKXXTYZcJbQRsJ7knR/evVCh8f3qCcMemsw=&#39; &#39;sha256-ZAcw3zcDgvHs08Fhuc7B6XF9BV+LAV/gge6zhzmqaGE=&#39; &#39;sha256-71bb5MIefqdCgHCNjb8OphuAvsLjCJu7x6/l1qxWZtM=&#39; &#39;sha256-boAl4ldZiOvmN0urdP+gwCH+WIWZtQN3BFFNex42IMo=&#39; &#39;sha256-48VTREB0IHLKFJBU3AAMmNtMEp3lfo3zzuPmKADRxhc=&#39; &#39;sha256-XBEJdukO0vd3p1HL36cIHxEdk3LL4uUAkGO3Gcqw4ik=&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39; https://fonts.googleapis.com; font-src &#39;self&#39; https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src &#39;self&#39; data: blob:; media-src &#39;self&#39; blob:; connect-src &#39;self&#39;; base-uri &#39;self&#39;; form-action &#39;self&#39;">
   <base href="/oracle/">
 <script data-lang="ko">'use strict';
 
@@ -112,13 +112,13 @@
 
   <header class="site-header">
     <div class="shell header-inner">
-      <button class="brand" type="button" data-goto="demo" title="처음 화면으로 이동">
+      <button class="brand" type="button" data-goto="presentation" title="처음 화면으로 이동">
         <span class="brand-mark" aria-hidden="true">和</span>
         <span><span class="brand-name">오늘의 와카 오라클</span></span>
       </button>
       <nav class="nav" aria-label="화면 선택">
-        <button id="tab-btn-presentation" class="nav-btn" type="button" data-goto="presentation">서비스 소개</button>
-        <button id="tab-btn-demo" class="nav-btn active" type="button" data-goto="demo" aria-current="page">와카 뽑기</button><button id="tab-btn-collection" class="nav-btn" type="button" data-goto="collection">나의 도감</button>
+        <button id="tab-btn-presentation" class="nav-btn active" type="button" data-goto="presentation" aria-current="page">서비스 소개</button>
+        <button id="tab-btn-demo" class="nav-btn" type="button" data-goto="demo">와카 뽑기</button><button id="tab-btn-collection" class="nav-btn" type="button" data-goto="collection">나의 도감</button>
       </nav>
       <div class="site-controls" aria-label="언어 및 배경음악 / 言語とBGM">
         <div class="language-switch" role="group" aria-label="언어 선택 / 表示言語を選択">
@@ -130,7 +130,7 @@
     </div>
   </header>
   <main>
-    <section id="view-presentation" class="view" aria-label="서비스 소개">
+    <section id="view-presentation" class="view active" aria-label="서비스 소개">
       <div class="shell hero">
         <div class="hero-copy">
           <h1 class="hero-title">오늘의 마음에,<br><em>한 수의 와카.</em></h1>
@@ -175,7 +175,7 @@
       <div class="shell"><div class="bottom-cta"><div><h3>오늘의 와카</h3></div><button class="btn btn-primary" type="button" data-goto="demo">와카 뽑기 ↗</button></div></div>
     </section>
 
-    <section id="view-demo" class="view active" aria-label="와카 뽑기">
+    <section id="view-demo" class="view" aria-label="와카 뽑기">
       <div class="shell">
         <div class="app-layout">
           <section class="panel control-panel" aria-labelledby="recommend-input-title">
@@ -192,10 +192,10 @@
             </form>
             <p id="recommend-status" role="status" aria-live="polite"></p>
             <div id="recommend-recovery">
-              <h2 id="recommend-mood-label" data-recommend-copy="mood">감정으로 빠르게 뽑기</h2>
+              <h2 id="recommend-mood-label" data-recommend-copy="mood">감정으로 뽑기</h2>
               <div class="mood-list" role="group" aria-labelledby="recommend-mood-label">
               <button type="button" class="mood-btn" data-mood="설렘" aria-pressed="false"><span class="mood-emoji" aria-hidden="true">💕</span><span>설렘<small>10편의 와카</small></span></button>
-              <button type="button" class="mood-btn selected" data-mood="그리움" aria-pressed="true"><span class="mood-emoji" aria-hidden="true">🍂</span><span>그리움<small>10편의 와카</small></span></button>
+              <button type="button" class="mood-btn" data-mood="그리움" aria-pressed="false"><span class="mood-emoji" aria-hidden="true">🍂</span><span>그리움<small>10편의 와카</small></span></button>
               <button type="button" class="mood-btn" data-mood="슬픔" aria-pressed="false"><span class="mood-emoji" aria-hidden="true">🌧️</span><span>슬픔<small>10편의 와카</small></span></button>
               <button type="button" class="mood-btn" data-mood="희망" aria-pressed="false"><span class="mood-emoji" aria-hidden="true">🌱</span><span>희망<small>10편의 와카</small></span></button>
               <button type="button" class="mood-btn" data-mood="외로움" aria-pressed="false"><span class="mood-emoji" aria-hidden="true">🌙</span><span>외로움<small>10편의 와카</small></span></button>
@@ -203,6 +203,7 @@
               <button type="button" class="mood-btn" data-mood="불안" aria-pressed="false"><span class="mood-emoji" aria-hidden="true">🌫️</span><span>불안<small>10편의 와카</small></span></button>
               <button type="button" class="mood-btn" data-mood="평온" aria-pressed="false"><span class="mood-emoji" aria-hidden="true">🍃</span><span>평온<small>10편의 와카</small></span></button>
               </div>
+              <button id="mood-confirm" class="btn btn-primary mood-confirm" type="button" data-recommend-copy="moodConfirm" disabled>이 감정으로 와카 뽑기 ✦</button>
               <p class="draw-progress" id="draw-progress" aria-live="polite"></p>
               <button class="btn btn-small btn-outline" id="recommend-random" type="button" data-recommend-copy="random">무작위 감상</button>
             </div>
@@ -1674,15 +1675,11 @@
     function selectMood(mood){
       if(!MOOD_EMOJI[mood])return;
       currentMood=mood;
-      $$('[data-mood]').forEach(el=>{
-        const selected=el.dataset.mood===mood;
-        el.classList.toggle('selected',selected);el.setAttribute('aria-pressed',String(selected));
-      });
       updateMoodProgress();
     }
     function switchTab(tab){
       if(document.body.classList.contains('ritual-open'))closeRitual();
-      const target=['presentation','demo','community','collection','study'].includes(tab)?tab:'demo';
+      const target=['presentation','demo','community','collection','study'].includes(tab)?tab:'presentation';
       $$('.view').forEach(el=>el.classList.toggle('active',el.id==='view-'+target));
       $$('.nav-btn').forEach(el=>{
         const active=el.dataset.goto===target;
@@ -3029,7 +3026,7 @@
 
 
 <script src="recommend-local.js"></script>
-<script src="recommend-ui.js"></script>
+<script src="recommend-ui.js?v=mood-confirm"></script>
 <script defer src="site/collection-transfer.js"></script>
 <script defer src="site/transfer-ui.js"></script>
 

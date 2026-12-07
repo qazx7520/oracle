@@ -7,6 +7,8 @@
   const recovery=$('#recommend-recovery');
   const status=$('#recommend-status');
   const submit=$('#recommend-submit');
+  const confirm=$('#mood-confirm');
+  const moodButtons=recovery.querySelectorAll('[data-mood]');
   const copies={
     slogan:['오늘의 마음에. 한 수의 와카.','今日の心に、一首の和歌。'],
     intro:['오늘의 이야기나 감정으로 백인일수 한 수를 만나 보세요.','今日の出来事や気持ちから、百人一首の一首に出会いましょう。'],
@@ -14,7 +16,8 @@
     placeholder:['오늘 있었던 일이나 지금 마음을 적어 보세요.','今日あったことや、今の気持ちを書いてみてください。'],
     privacy:['입력한 문장은 브라우저 안에서만 사용해요.','入力した文章はブラウザー内だけで使います。'],
     submit:['나에게 맞는 와카 한 수 ✦','今の私に合う和歌を一首 ✦'],
-    mood:['감정으로 빠르게 뽑기','今の気持ちですぐに引く'],
+    mood:['감정으로 뽑기','気持ちで引く'],
+    moodConfirm:['이 감정으로 와카 뽑기 ✦','この気持ちで和歌を引く ✦'],
     random:['무작위 감상','ランダム鑑賞'],
     supportTitle:['지금은 도움을 받아도 괜찮아요','今は助けを求めていいときです'],
     supportBody:['믿을 만한 사람에게 지금 연락해서 함께 있어 달라고 부탁해 보세요. 당장 위험하거나 이미 다쳤다면 가까운 응급실이나 현지 응급 서비스에 바로 연락하세요.','信頼できる人に今連絡して、そばにいてほしいと伝えてください。今すぐ危険がある場合やすでに負傷している場合は、地域の救急サービスや近くの救急外来にすぐ連絡してください。'],
@@ -22,15 +25,27 @@
     uncertain:['와카를 고르기에는 문장의 단서가 부족해요. 감정을 직접 고르거나 무작위로 감상할 수 있어요.','和歌を選ぶ手がかりが足りませんでした。気持ちを選ぶか、ランダムに鑑賞できます。']
   };
   let phase='idle';
-  document.querySelectorAll('#recommend-recovery [data-mood]').forEach(button=>{
+  let chosenMood=null;
+  moodButtons.forEach(button=>{
     button.addEventListener('click',()=>{
       if(phase==='support')return;
-      clear();
-      pendingRecommendation=null;
-      selectMood(button.dataset.mood);
-      trackWaka('mood_draw');
-      showRitual();
+      chosenMood=button.dataset.mood;
+      for(const option of moodButtons){
+        const selected=option===button;
+        option.classList.toggle('selected',selected);
+        option.setAttribute('aria-pressed',String(selected));
+      }
+      selectMood(chosenMood);
+      render();
     });
+  });
+  confirm.addEventListener('click',()=>{
+    if(!chosenMood||phase==='support')return;
+    clear();
+    pendingRecommendation=null;
+    selectMood(chosenMood);
+    trackWaka('mood_draw');
+    showRitual();
   });
 
   function open(card,reasons=null,random=false){
@@ -48,6 +63,7 @@
     $('#recommend-count').textContent=`${length} / ${WakaLocal.MAX_INPUT}`;
     field.setAttribute('aria-invalid',String(length>WakaLocal.MAX_INPUT||phase==='invalid'));
     submit.disabled=phase==='support';
+    confirm.disabled=!chosenMood||phase==='support';
     recovery.hidden=phase==='support';
     support.hidden=phase!=='support';
     status.textContent=copies[phase]?T(...copies[phase]):'';
