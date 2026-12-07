@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/"plaza"))
-from server import API, Site, catalog
+from server import API, Site, catalog, waka_home_url
 from store import DAY, Store, now
 
 
@@ -67,6 +67,16 @@ class Plaza(unittest.TestCase):
 
     def reply(self,key,body="잘 읽었습니다."):
         return self.request(f"posts/{key}/comments",self.bob,"POST",{"body":body,"nonce":secrets.token_hex(16)})[0]["id"]
+
+    def test_separate_host_returns_to_configured_waka_origin(self):
+        self.server.waka_home=waka_home_url("https://qazx7520.github.io/oracle/")
+        with closing(HTTPConnection("127.0.0.1",self.server.server_port,timeout=3)) as connection:
+            connection.request("GET","/oracle/plaza/")
+            response=connection.getresponse()
+            self.assertEqual(response.status,200)
+            html=response.read()
+        self.assertIn(b'<a id="home" href="https://qazx7520.github.io/oracle/">',html)
+        self.assertIn(b'src="plaza.js"',html)
 
     def test_write_edit_delete_and_separation(self):
         self.request("posts",status=401)

@@ -56,7 +56,13 @@ async function run() {
     await a.goto(base);
     await a.locator('#view-presentation h1').waitFor();
     assert(requests.every(url=>!url.includes('plaza-api')&&!url.endsWith('plaza.js')));
-    await a.locator('#tab-btn-demo').click();
+    const shortcuts=a.locator('.fantasy-shortcuts-grid .fantasy-shortcut');
+    assert.equal(await shortcuts.count(),3);
+    await shortcuts.nth(1).click();
+    assert.equal(await a.locator('#archive-filter').inputValue(),'작품순');
+    assert.equal(await a.locator('#collection-grid .archive-card').count(),100);
+    await a.locator('#tab-btn-presentation').click();
+    await shortcuts.first().click();
     assert.equal(await a.locator('#recommend-input-title').innerText(),'오늘 무슨 일이 있었나요?');
     assert(await a.locator('#mood-confirm').isDisabled());
     assert.equal(await a.locator('#recommend-recovery .mood-btn').count(),8);
@@ -168,8 +174,11 @@ async function run() {
       const p=await page(width);
       await p.goto(base+'?lang=ja');
       assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
-      await p.locator('#launch-plaza').click();
-      assert.equal(await p.locator('h1').textContent(),'こころの広場');
+      const plazaLink=p.locator('#launch-plaza-shortcut');
+      assert.equal(await plazaLink.locator('strong').textContent(),'こころの広場');
+      await plazaLink.click();
+      assert.equal(new URL(p.url()).searchParams.get('lang'),'ja');
+      await p.getByRole('heading',{name:'こころの広場',exact:true}).waitFor();
       assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
       await p.close();
     }

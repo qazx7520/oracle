@@ -49,6 +49,7 @@ const types = ['poem','diary','short','reflection','free'];
 const moods = ['설렘','그리움','슬픔','희망','외로움','행복','불안','평온'];
 const reasons = ['abuse','harassment','privacy','spam','threat','safety','copyright','other'];
 const apiRoot = new URL('../plaza-api/', location.href);
+const wakaHome = new URL($('#home').getAttribute('href'), location.href);
 const draftKey = 'waka-kokoro-draft-v26';
 const form = $('#post-form');
 const editor = $('#editor');
@@ -110,7 +111,9 @@ function translate() {
   document.title=t('title')+' · 和歌みくじ';
   document.querySelectorAll('[data-t]').forEach(item=>item.textContent=t(item.dataset.t));
   document.querySelectorAll('[data-lang]').forEach(item=>item.setAttribute('aria-pressed',String(item.dataset.lang===state.lang)));
-  $('#home').href=ja?'../?lang=ja':'../';
+  const home=new URL(wakaHome);
+  if(ja)home.searchParams.set('lang','ja');
+  $('#home').href=home;
   const support=$('#official-help');
   support.href=ja?'https://www.mhlw.go.jp/mamorouyokokoro/':'https://www.mentalhealth.go.kr/portal/main/index.do';
   support.textContent=ja?'厚生労働省「まもろうよ こころ」':'국가정신건강정보포털';
@@ -252,7 +255,7 @@ function attachedCard(card) {
   image.loading='lazy';
   const label=node('div');
   const title=node('a','百人一首 '+card.number+' · '+card.author);
-  const href=new URL('../',location.href);
+  const href=new URL(wakaHome);
   href.searchParams.set('view-card',card.deckId);
   href.searchParams.set('lang',state.lang);
   title.href=href;

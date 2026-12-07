@@ -18,9 +18,4 @@
   document.addEventListener('waka:work', localize);
   new MutationObserver(localize).observe(document.documentElement, {attributes:true,attributeFilter:['lang']});
   localize();
-  const card = new URL(location.href).searchParams.get('view-card');
-  if (card && /^[0-9]{1,3}$/.test(card) && byId.has(Number(card))) {
-    switchTab('collection');
-    openArchiveCard(byId.get(Number(card)));
-  }
 })();

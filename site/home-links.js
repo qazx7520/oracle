@@ -9,7 +9,7 @@
     node.href=new URL((japanese?'ja/':'')+route,document.baseURI);
     node.textContent=japanese?ja:ko;
   };
-  const shortcutLabels=[...document.querySelectorAll('[data-shortcut-ja]')].map(node=>[node,node.textContent]);
+  const shortcutLabels=document.querySelectorAll('[data-shortcut-ja]');
   document.getElementById('launch-read-works')?.addEventListener('click',()=>{
     const filter=document.getElementById('archive-filter');
     if(!filter)return;
@@ -29,8 +29,8 @@
     }
     const shortcut=document.getElementById('launch-plaza-shortcut');
     if(shortcut)shortcut.href=plazaUrl;
-    for(const [node,korean] of shortcutLabels){
-      const label=japanese?node.dataset.shortcutJa:korean;
+    for(const node of shortcutLabels){
+      const label=japanese?node.dataset.shortcutJa:node.dataset.shortcutKo;
       if(node.textContent!==label)node.textContent=label;
     }
     link('launch-home-library','waka/','전체 작품 읽기','作品一覧を読む');

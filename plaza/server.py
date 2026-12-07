@@ -7,6 +7,7 @@ import re
 import sqlite3
 import time
 from collections import deque
+from html import escape
 from http.cookies import CookieError, SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -41,9 +42,9 @@ def catalog(project):
 
 
 class Site(ThreadingHTTPServer):
-    def __init__(self, port, root, store):
+    def __init__(self, port, root, store, waka_home=None):
         super().__init__(("127.0.0.1",port), Handler)
-        self.root, self.store = root, store
+        self.root, self.store, self.waka_home = root, store, waka_home
         self.host = f"127.0.0.1:{self.server_port}"
         self.origin = f"http://{self.host}"
         self.login_attempts, self.lock = deque(), Lock()
@@ -167,6 +168,9 @@ class Handler(BaseHTTPRequestHandler):
         target = (self.server.root/relative).resolve()
         require(target.is_relative_to(self.server.root) and target.is_file(),404,"missing")
         body = target.read_bytes()
+        if relative=="plaza/index.html" and self.server.waka_home:
+            new_home = '<a id="home" href="'+escape(self.server.waka_home, quote=True)+'">'
+            body = body.replace(b'<a id="home" href="../">',new_home.encode(),1)
         if self.server.store and relative=="index.html":
             body = body.replace(b"<body",b"<body data-plaza-beta",1)
             body = body.replace(b"</body>",b'<script defer src="plaza/bridge.js"></script></body>',1)
@@ -196,11 +200,23 @@ class Handler(BaseHTTPRequestHandler):
     do_GET = do_HEAD = do_POST = do_PUT = do_DELETE = dispatch
 
 
+def waka_home_url(value):
+    try:
+        url = urlsplit(value)
+    except ValueError:
+        raise argparse.ArgumentTypeError("Use an HTTPS Waka homepage URL") from None
+    if (url.scheme!="https" or not url.hostname or url.username is not None or url.password is not None
+            or url.query or url.fragment or not url.path.endswith("/")):
+        raise argparse.ArgumentTypeError("Use an HTTPS Waka homepage URL ending in /")
+    return value
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action",choices=["serve","invite","purge"],nargs="?",default="serve")
     parser.add_argument("--port",type=int,default=8925)
     parser.add_argument("--db",type=Path,default=os.environ.get("WAKA_PLAZA_DB"))
+    parser.add_argument("--waka-home",type=waka_home_url,default=os.environ.get("WAKA_SITE_HOME"))
     parser.add_argument("--role",choices=["member","moderator"],default="member")
     parser.add_argument("--days",type=int,default=3)
     args = parser.parse_args()
@@ -222,7 +238,7 @@ def main():
         with store.connect() as db:
             store.purge(db)
     else:
-        with Site(args.port,ROOT,store) as server:
+        with Site(args.port,ROOT,store,args.waka_home) as server:
             print(server.origin+MOUNT,flush=True)
             server.serve_forever()
 
