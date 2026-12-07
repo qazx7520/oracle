@@ -200,3 +200,17 @@
   background:#883d5b !important;
   color:#fff !important;
 }
+
+.site-header #launch-plaza {
+  display: inline-grid;
+  align-items: center;
+  min-height: 44px;
+  text-align: center;
+  text-decoration: none;
+}
+@media (max-width: 730px) {
+  .site-header .nav:has(#launch-plaza) {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+  .site-header .nav:has(#launch-plaza) .nav-btn { padding-inline: 4px !important; }
+}
