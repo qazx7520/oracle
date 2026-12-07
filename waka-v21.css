@@ -214,3 +214,9 @@
   }
   .site-header .nav:has(#launch-plaza) .nav-btn { padding-inline: 4px !important; }
 }
+
+#view-presentation .fantasy-shortcuts-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 640px;
+}
+#view-presentation a.fantasy-shortcut { text-decoration: none; }
