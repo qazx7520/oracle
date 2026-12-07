@@ -1,9 +1,8 @@
 'use strict';
 
 (() => {
-  const home = document.querySelector('.site-header [data-plaza-link=nav]');
   const actions = document.querySelector('#interpretation .result-actions');
-  if (!home || !actions) return;
+  if (!actions) return;
   const result = document.createElement('a');
   result.className = 'btn btn-small btn-outline';
   result.dataset.plazaLink = 'result';
@@ -12,8 +11,6 @@
     const japanese = document.documentElement.lang === 'ja';
     const url = new URL('plaza/', document.baseURI);
     if (japanese) url.searchParams.set('lang', 'ja');
-    home.textContent = japanese ? 'こころの広場' : '마음광장';
-    home.href = url;
     result.textContent = japanese ? 'この和歌への気持ちを綴る' : '이 와카에 대한 마음 남기기';
     if (currentWaka) url.searchParams.set('card', currentWaka.deckId);
     result.href = url;

@@ -22,7 +22,7 @@ PLAZA = f"{MOUNT}plaza/"
 COOKIE = "waka_plaza"
 CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
 STATIC_TREES = ("cards/", "bgm/", "waka_assets/", "site/", "guide/", "ja/guide/")
-STATIC_ROOT = {"index.html","404.html","background.webp","tokyo-background.jpg",
+STATIC_ROOT = {"index.html","404.html","background.webp","tokyo-background.jpg","ja/plaza/index.html",
                "recommend-local.js","recommend-ui.js","waka-legacy.css","waka-v21.css"}
 PLAZA_FILES = {"index.html","plaza.css","plaza.js","bridge.js","bridge.css"}
 
@@ -150,7 +150,6 @@ class Handler(BaseHTTPRequestHandler):
         path = url.path
         require(self.command in ("GET","HEAD") and path.startswith(MOUNT),404,"missing")
         if path==PLAZA[:-1]:
-            require(self.server.store,404,"missing")
             self.reply(308,b"","text/plain",location=PLAZA+("?" + url.query if url.query else ""))
             return
         relative = path[len(MOUNT):]
@@ -159,16 +158,17 @@ class Handler(BaseHTTPRequestHandler):
             relative += "index.html"
         in_plaza = relative.startswith("plaza/")
         if in_plaza:
-            require(self.server.store and relative[6:] in PLAZA_FILES,404,"missing")
+            if not self.server.store and relative=="plaza/index.html":
+                relative="plaza/intro.html"
+            else:
+                require(self.server.store and relative[6:] in PLAZA_FILES,404,"missing")
         else:
             require(relative in STATIC_ROOT or relative.startswith(STATIC_TREES),404,"missing")
         target = (self.server.root/relative).resolve()
         require(target.is_relative_to(self.server.root) and target.is_file(),404,"missing")
         body = target.read_bytes()
         if self.server.store and relative=="index.html":
-            nav = '<a class="nav-btn" data-plaza-link="nav" href="plaza/">마음광장</a>'
-            body = body.replace(b"</nav>",nav.encode()+b"</nav>",1)
-            body = body.replace(b"</head>",b'<link rel="stylesheet" href="plaza/bridge.css"></head>',1)
+            body = body.replace(b"<body",b"<body data-plaza-beta",1)
             body = body.replace(b"</body>",b'<script defer src="plaza/bridge.js"></script></body>',1)
         mime = mimetypes.guess_type(target)[0] or "application/octet-stream"
         if mime.startswith("text/") or mime in ("application/javascript",):

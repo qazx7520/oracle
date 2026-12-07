@@ -12,6 +12,12 @@
   const localeLinks=()=>{
     link('launch-library','waka/','전체 작품','作品一覧');
     link('launch-guide','guide/','서비스 안내','サービス情報');
+    const plaza=document.getElementById('launch-plaza');
+    if(plaza&&document.body.hasAttribute('data-plaza-beta')){
+      const japanese=document.documentElement.lang==='ja';
+      plaza.href=new URL(japanese?'plaza/?lang=ja':'plaza/',document.baseURI);
+      plaza.textContent=japanese?'こころの広場':'마음광장';
+    }else link('launch-plaza','plaza/','마음광장','こころの広場');
     link('launch-home-library','waka/','전체 작품 읽기','作品一覧を読む');
   };
   function workLink({target,number}){

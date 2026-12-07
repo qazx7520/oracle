@@ -39,10 +39,11 @@ class Baseline(unittest.TestCase):
         self.assertNotIn(b"plaza/bridge.js",html)
 
     def test_static_headers_and_excluded_routes(self):
-        for path in ("/oracle/plaza/","/oracle/plaza-api/posts","/oracle/.git/config","/oracle/plaza/server.py"):
+        for path in ("/oracle/plaza-api/posts","/oracle/.git/config","/oracle/plaza/server.py"):
             self.assertEqual(self.request(path)[0],404,path)
-        for path in ("/oracle/guide/help/","/oracle/ja/guide/help/","/oracle/cards/card_097.webp"):
+        for path in ("/oracle/plaza/","/oracle/ja/plaza/","/oracle/guide/help/","/oracle/ja/guide/help/","/oracle/cards/card_097.webp"):
             self.assertEqual(self.request(path)[0],200,path)
+        self.assertNotIn(b"<form",self.request("/oracle/plaza/")[1])
 
 
 if __name__=="__main__":

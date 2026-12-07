@@ -168,7 +168,7 @@ async function run() {
       const p=await page(width);
       await p.goto(base+'?lang=ja');
       assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
-      await p.locator('[data-plaza-link=nav]').click();
+      await p.locator('#launch-plaza').click();
       assert.equal(await p.locator('h1').textContent(),'こころの広場');
       assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
       await p.close();
