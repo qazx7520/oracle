@@ -8,11 +8,13 @@
   const status=$('#recommend-status');
   const submit=$('#recommend-submit');
   const copies={
+    slogan:['오늘의 마음에. 한 수의 와카.','今日の心に、一首の和歌。'],
+    intro:['오늘의 이야기나 감정으로 백인일수 한 수를 만나 보세요.','今日の出来事や気持ちから、百人一首の一首に出会いましょう。'],
     title:['오늘 무슨 일이 있었어?','今日はどんなことがあった？'],
     placeholder:['오늘 있었던 일이나 지금 마음을 적어 보세요.','今日あったことや、今の気持ちを書いてみてください。'],
-    privacy:['브라우저에서 감정과 상황을 나타내는 표현을 찾아 와카와 연결해요. 입력한 문장은 전송하거나 저장하지 않아요.','ブラウザー内で気持ちや状況を表す言葉を拾い、和歌と照らし合わせます。入力した文は送信も保存もしません。'],
+    privacy:['입력한 문장은 브라우저 안에서만 사용해요.','入力した文章はブラウザー内だけで使います。'],
     submit:['나에게 맞는 와카 한 수 ✦','今の私に合う和歌を一首 ✦'],
-    mood:['지금 감정으로 빠르게 뽑기','今の気持ちですぐに引く'],
+    mood:['감정으로 빠르게 뽑기','今の気持ちですぐに引く'],
     random:['무작위 감상','ランダム鑑賞'],
     supportTitle:['지금은 도움을 받아도 괜찮아요','今は助けを求めていいときです'],
     supportBody:['믿을 만한 사람에게 지금 연락해서 함께 있어 달라고 부탁해 보세요. 당장 위험하거나 이미 다쳤다면 가까운 응급실이나 현지 응급 서비스에 바로 연락하세요.','信頼できる人に今連絡して、そばにいてほしいと伝えてください。今すぐ危険がある場合やすでに負傷している場合は、地域の救急サービスや近くの救急外来にすぐ連絡してください。'],
@@ -26,6 +28,7 @@
       clear();
       pendingRecommendation=null;
       selectMood(button.dataset.mood);
+      trackWaka('mood_draw');
       showRitual();
     });
   });
@@ -67,6 +70,7 @@
     if(phase==='support')support.focus();
     if(phase==='ok'){
       const {deckId,reasons}=result.recommendation;
+      trackWaka('sentence_recommend');
       open(byId.get(deckId),reasons);
     }
   }

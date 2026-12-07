@@ -1,0 +1,202 @@
+/* Shared reading and interaction styles for the draw, archive, and card views. */
+:root {
+  --waka-ink: #503c48;
+  --waka-accent: #883d5b;
+  --waka-paper: #fffaf7;
+}
+.view:not(.active), #ritual-page[hidden], #interpretation[hidden],
+#download-detail-card[hidden], #download-current-card[hidden], #unlock-download[hidden],
+#view-demo img[hidden], #card-detail-dialog img[hidden] {
+  display: none !important;
+}
+.ritual-open #view-demo {
+  position: relative;
+  z-index: 60;
+  animation: none;
+}
+#ritual-page .ritual-shell {
+  padding-top: max(12px, env(safe-area-inset-top));
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+}
+#card-detail-dialog { max-height: min(88dvh, 850px); }
+#view-demo > .shell {
+  padding-top: clamp(16px, 3vw, 34px) !important;
+}
+#view-demo .app-layout {
+  width: min(100%, 680px);
+  margin-inline: auto;
+}
+#view-demo .control-panel {
+  background: var(--waka-paper) !important;
+  outline: none !important;
+  box-shadow: 0 8px 28px #503c4826 !important;
+}
+.draw-intro { margin-bottom: 22px; }
+.draw-intro p {
+  margin: 0;
+  color: var(--waka-ink);
+  font-size: 16px;
+  line-height: 1.65;
+}
+.draw-intro .draw-slogan {
+  margin-bottom: 6px;
+  color: var(--waka-accent);
+  font-weight: 700;
+}
+#recommend-form h1 { margin-bottom: 12px; font-size: clamp(23px, 4vw, 32px); }
+#recommend-input {
+  min-height: 92px;
+  background: #fff;
+  color: var(--waka-ink);
+  font-size: 16px;
+  line-height: 1.55;
+}
+#recommend-input::placeholder { color: #6d5c67; }
+#recommend-form :is(#recommend-count, #recommend-privacy), #recommend-status {
+  color: var(--waka-ink);
+  font-size: 14px;
+}
+#recommend-submit {
+  min-height: 48px;
+  background: var(--waka-accent) !important;
+  color: #fff !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+}
+#recommend-recovery .mood-btn {
+  min-width: 0;
+  min-height: 48px;
+  color: var(--waka-ink) !important;
+}
+#recommend-recovery .mood-btn small { color: #644d59 !important; }
+:is(.site-header, .ritual-topbar) :is(.nav-btn, .language-choice, .bgm-control),
+#ritual-page :is(.ritual-back, .ruby-switch, .result-actions .btn, .media-title-link),
+#view-collection :is(select, .btn), #card-detail-dialog :is(.btn, .ruby-switch),
+#card-detail-dialog summary {
+  min-height: 44px !important;
+}
+#ritual-page :is(.ritual-back, .ruby-switch), #card-detail-dialog .ruby-switch { min-width: 44px; }
+:is(#view-demo, #view-presentation, #view-collection, #card-detail-dialog) :focus-visible {
+  outline: 3px solid #a23c67 !important;
+  outline-offset: 2px;
+}
+#ritual-page .ritual-topbar :focus-visible { outline-color: #ffb9d1 !important; }
+#ritual-page :is(#poem-original, .translated, .waka-recommend-reason p, .waka-history-item p),
+#card-detail-dialog :is(#detail-poem, #detail-ko-translation, #detail-ja-translation, .waka-history-item p) {
+  color: var(--waka-ink) !important;
+  font-size: 1rem !important;
+  line-height: 1.75 !important;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+#ritual-page #poem-translation-korean { color: var(--waka-ink) !important; }
+:is(#poem-original, #detail-poem, #poem-author, #detail-author) ruby {
+  line-height: 2.25;
+  ruby-position: over;
+  white-space: nowrap;
+}
+:is(#poem-original, #detail-poem, #poem-author, #detail-author) rt {
+  color: #643c55 !important;
+  font-size: .65em;
+  line-height: 1;
+}
+:is(#poem-author, #detail-author) { min-width: 0; overflow-wrap: anywhere; }
+#view-collection :is(.archive-explainer, .archive-found, .archive-notice),
+#card-detail-dialog :is(.detail-number, .translation-review-note), body > footer .waka-source-credit {
+  color: var(--waka-ink) !important;
+}
+.waka-art-unavailable {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 100%;
+  padding: 12px;
+  background: #f7e8e5;
+  color: var(--waka-ink);
+  font-size: .875rem;
+  text-align: center;
+}
+#detail-img + .waka-art-unavailable { min-height: 140px; border: 1px solid #e1c7cb; border-radius: 9px; }
+#unlock-art[hidden] { display: none !important; }
+#view-presentation :is(.hero-lead, .feature-card p) {
+  color: var(--waka-ink) !important;
+  font-size: 1rem !important;
+  line-height: 1.65 !important;
+}
+@media (max-width: 730px) {
+  .site-header .header-inner {
+    padding-left: max(12px, env(safe-area-inset-left)) !important;
+    padding-right: max(12px, env(safe-area-inset-right)) !important;
+    padding-top: max(8px, env(safe-area-inset-top)) !important;
+  }
+  .site-header .site-controls { width: auto !important; max-width: none; }
+  .site-header .language-choice { min-width: 44px; }
+  #ritual-page .ritual-topbar { gap: 6px; flex-wrap: wrap; }
+  #view-demo .control-panel { padding: 17px 14px !important; }
+  #view-demo > .shell { padding-bottom: 32px !important; }
+  .draw-intro { margin-bottom: 17px; }
+  #recommend-recovery .mood-list { gap: 8px; }
+  #recommend-recovery .mood-btn { padding: 8px 9px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #ritual-page .shoji-door { transition: none !important; }
+}
+.site-header .brand { min-height: 44px; }
+#detail-waka-heart[hidden] { display: none !important; }
+#ritual-page .front-illustration { background: var(--waka-paper); }
+#ritual-page .front-illustration img, #view-collection .archive-image img { object-fit: contain; }
+#ritual-page .ritual-result { overflow: clip visible; }
+:is(#card-detail-dialog, #waka-ar-modal) :is(#detail-close, #close-waka-ar, .waka-ar-upload .btn) {
+  min-height: 44px;
+  min-width: 44px;
+}
+#view-presentation .feature-card { min-width: 0; }
+#view-presentation .feature-card :is(h3,p) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+@media (min-width: 731px) {
+  #view-presentation .feature-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.waka-transfer {
+  margin-block:12px;
+  padding:6px 12px;
+  border:1px solid #e2bfc9;
+  border-radius:12px;
+  background:#fffaf7;
+  color:#503c48;
+}
+.waka-transfer summary { min-height:44px; padding-block:9px; cursor:pointer; font-weight:700; }
+.waka-transfer p { margin:4px 0 8px; }
+.waka-transfer button { margin:4px 4px 4px 0; }
+#waka-transfer-status:empty { display:none; }
+.launch-links { display:flex; gap:16px; padding-top:12px; }
+.launch-links a,.launch-library-link,.launch-work-link {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  text-underline-offset:3px;
+  color:#833d5c;
+}
+.launch-library-link { margin-inline-start:12px; }
+.launch-work-link[hidden] { display:none !important; }
+#ritual-page .launch-work-link { color:#833d5c; }
+
+/* Keep both drawing choices within reach on a narrow, first-visit screen. */
+.draw-navigation { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0 10px; }
+#recommend-recovery .draw-navigation h2 { margin:0; }
+.draw-navigation .launch-library-link {
+  margin-inline-start:0;
+  min-height:44px;
+  font-weight:650;
+}
+#recommend-input { min-height:96px; }
+@media (max-width:730px) {
+  .draw-intro { margin-bottom:12px; }
+  #recommend-recovery { margin-top:10px; padding-top:10px; }
+}
+.site-header .language-switch .language-choice[aria-pressed="true"] {
+  background:#883d5b !important;
+  color:#fff !important;
+}
