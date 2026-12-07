@@ -36,3 +36,12 @@ textarea{resize:vertical}
 .card img{width:58px;height:auto}
 summary{color:var(--rose);cursor:pointer;min-height:44px}
 @media(max-width:420px){.row button{padding-inline:.5rem}}
+
+/* Match the public Plaza and preserve the length and line breaks of each letter. */
+:root { --ink:#39252c; --muted:#68525b; --rose:#822d40; --line:#dfc5c6; --paper:#fffaf2; }
+body { background:#faefeb; }
+.hero { text-align:left; padding-inline:0; }
+.hero p { margin-inline:0; }
+.paper { border-radius:12px; }
+.writing { max-width:64ch; line-height:1.8; }
+#feed article.paper .row, .thread .row { row-gap:.6rem; }

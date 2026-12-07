@@ -61,6 +61,14 @@ async function run() {
     await shortcuts.nth(1).click();
     assert.equal(await a.locator('#archive-filter').inputValue(),'작품순');
     assert.equal(await a.locator('#collection-grid .archive-card').count(),100);
+    const search=a.locator('#archive-search');
+    await search.fill('０１１');
+    assert.equal(await a.locator('#collection-grid .archive-card').count(),1);
+    assert.match(await a.locator('#collection-grid .archive-card').innerText(),/제11수/);
+    await search.fill('☺no-match');
+    assert.match(await a.locator('.waka-favorite-empty').innerText(),/검색 결과가 없습니다/);
+    await search.fill('');
+    assert.equal(await a.locator('#collection-grid .archive-card').count(),100);
     await a.locator('#tab-btn-presentation').click();
     await shortcuts.first().click();
     assert.equal(await a.locator('#recommend-input-title').innerText(),'오늘 무슨 일이 있었나요?');

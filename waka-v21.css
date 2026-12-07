@@ -220,3 +220,183 @@
   max-width: 640px;
 }
 #view-presentation a.fantasy-shortcut { text-decoration: none; }
+
+/* v2.8 · The illustration has its own frame, separate from reading surfaces. */
+:root {
+  --waka-ink: #39252c;
+  --waka-accent: #822d40;
+  --waka-paper: #fffaf2;
+  --waka-blush: #faefeb;
+  --waka-muted: #68525b;
+  --waka-line: #dfc5c6;
+  --waka-radius: 12px;
+}
+.site-header { background: var(--waka-paper) !important; border-color: var(--waka-line) !important; }
+.site-header .brand-name { color: var(--waka-ink) !important; font-size: clamp(16px, 2vw, 22px) !important; }
+.site-header .brand-mark { color: var(--waka-accent) !important; }
+.site-header .nav-btn.active,
+#view-demo #recommend-submit,
+#view-demo #mood-confirm:not(:disabled),
+#ritual-page #download-current-card { background: var(--waka-accent) !important; color: white !important; }
+body:has(#view-presentation.active), body:has(#view-demo.active), body:has(#view-collection.active) {
+  background: var(--waka-blush) !important;
+}
+body:has(#view-presentation.active) #waka-mobile-fixed-scenery,
+body:has(#view-demo.active) #waka-mobile-fixed-scenery { display: none !important; }
+#view-presentation .hero {
+  box-sizing: border-box !important;
+  width: min(calc(100% - 48px),1120px) !important;
+  max-width: 1120px !important;
+  margin: clamp(20px,4vw,56px) auto 0 !important;
+  padding: 0 !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  align-items: stretch !important;
+  gap: 0 !important;
+  overflow: hidden;
+  border: 1px solid var(--waka-line) !important;
+  border-radius: var(--waka-radius);
+  background: var(--waka-paper) !important;
+}
+#view-presentation .hero-copy {
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: clamp(24px,4.8vw,66px) !important;
+  align-self: center !important;
+  text-align: left !important;
+  filter: none !important;
+  outline: none !important;
+}
+#view-presentation .hero-title {
+  margin: 0 0 .48em !important;
+  text-align: left !important;
+  color: var(--waka-ink) !important;
+  text-shadow: none !important;
+  font-size: clamp(32px,4.1vw,60px) !important;
+  line-height: 1.22 !important;
+  letter-spacing: -.045em;
+}
+#view-presentation .hero-title em { color: var(--waka-accent) !important; }
+#view-presentation .hero-lead {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: auto !important;
+  max-width: 33ch !important;
+  text-align: left !important;
+  text-shadow: none !important;
+  font-size: clamp(15px,1.3vw,18px) !important;
+  font-weight: 500 !important;
+  color: var(--waka-muted) !important;
+}
+#view-presentation .hero-actions {
+  margin: 15px 0 0 !important;
+  justify-content: flex-start !important;
+}
+#view-presentation .hero-actions #learn-more {
+  display: inline-flex !important;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--waka-line);
+  border-radius: 7px;
+  color: var(--waka-accent);
+  background: transparent;
+  font-size: .95rem;
+  text-shadow: none;
+}
+.home-landscape { position: relative; display: block; min-width: 0; overflow: hidden; background: #f5d4d5; }
+.home-landscape img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 46% 52%; }
+#view-presentation .fantasy-shortcuts {
+  width: min(calc(100% - 48px),1120px);
+  padding: 0 !important;
+  margin: 16px auto 0 !important;
+}
+#view-presentation .fantasy-shortcuts-grid {
+  max-width: none !important;
+  gap: clamp(7px,1.5vw,18px) !important;
+}
+#view-presentation .fantasy-shortcut {
+  min-height: 106px;
+  padding: 13px 8px !important;
+  background: var(--waka-paper) !important;
+  color: var(--waka-ink) !important;
+  border: 1px solid var(--waka-line) !important;
+  border-radius: var(--waka-radius) !important;
+  outline: none;
+  box-shadow: none !important;
+  text-shadow: none;
+  min-width: 0;
+}
+#view-presentation .fantasy-shortcut:hover { border-color: var(--waka-accent) !important; }
+#view-presentation .fantasy-shortcut::before { display: none !important; }
+#view-presentation .fantasy-shortcut:first-child { border-color: var(--waka-accent) !important; background: #f6e3e1 !important; }
+#view-presentation .fantasy-shortcut-icon { color: var(--waka-accent); }
+#view-presentation .fantasy-shortcut strong { color: var(--waka-ink); font-size: clamp(13px,2.1vw,19px); }
+#view-presentation .fantasy-shortcut small { color: var(--waka-muted); font-size: clamp(11px,1.65vw,14px); line-height: 1.35; }
+#view-presentation .how { padding-top: clamp(30px,5vw,56px) !important; }
+#view-presentation .feature-card { background: var(--waka-paper) !important; border-radius: var(--waka-radius) !important; box-shadow: none !important; }
+
+#view-demo .control-panel { border: 1px solid var(--waka-line); border-radius: var(--waka-radius) !important; box-shadow: none !important; }
+#recommend-input { border: 1px solid var(--waka-line); }
+#recommend-recovery { border-top: 1px solid var(--waka-line); padding-top: 20px; }
+#recommend-mood-label { font-size: 1.12rem; color: var(--waka-ink); }
+#recommend-recovery .mood-btn { min-height: 58px; border: 1px solid var(--waka-line) !important; border-radius: 8px; }
+#recommend-recovery .mood-btn[aria-pressed="true"] { border: 2px solid var(--waka-accent) !important; background: #f6e3e1 !important; }
+#view-demo #mood-confirm { min-height: 48px; }
+
+#ritual-page .card-scene { width: clamp(206px,67vw,320px) !important; height: auto !important; aspect-ratio: 2 / 2.92; }
+#ritual-page .poem-meta { row-gap: 8px; }
+#ritual-page #poem-author { color: var(--waka-ink) !important; font-size: 1rem; }
+#ritual-page :is(#poem-original, .translated), #card-detail-dialog :is(#detail-poem,#detail-ko-translation,#detail-ja-translation) {
+  font-size: clamp(1rem,2.2vw,1.13rem) !important;
+  line-height: 1.86 !important;
+}
+#ritual-page :is(#poem-original,#poem-author) rt, #card-detail-dialog :is(#detail-poem,#detail-author) rt { font-size: .68em; }
+#ritual-page #interpretation .recommend-grid { align-items: stretch; gap: clamp(8px,2vw,16px); }
+#ritual-page #interpretation .recommend-grid .recommend-card {
+  min-height: 0; justify-content: flex-start; gap: 8px !important;
+  padding: clamp(10px,2vw,20px);
+  border: 1px solid var(--waka-line); border-radius: var(--waka-radius);
+  background: var(--waka-paper) !important; box-shadow: none !important;
+}
+#ritual-page #interpretation .recommend-grid .recommend-card::before,
+#ritual-page #interpretation .recommend-grid .recommend-card::after { display: none !important; }
+#ritual-page #interpretation .recommend-grid .recommend-kicker { color: var(--waka-accent) !important; margin-bottom: 0; line-height: 1.4; }
+#ritual-page #interpretation .recommend-grid .media-simple-art { width: min(74%,102px); align-self: center; }
+#ritual-page #interpretation .recommend-grid :is(.recommend-sub,#song-artist,#lucky-movie-director) { font-size: .81rem !important; }
+#ritual-page #interpretation .recommend-grid #book-search { margin-top: auto; }
+
+#view-collection :is(.archive-header,.archive-summary) {
+  background: var(--waka-paper) !important; border-radius: var(--waka-radius) !important; box-shadow: none !important;
+}
+#view-collection .archive-summary { border-color: var(--waka-line) !important; }
+#view-collection .archive-actions { align-items: end; flex-wrap: wrap; }
+.archive-search { display: grid; text-align: left; flex: 1 1 250px; gap: 3px; }
+.archive-search span { color: var(--waka-ink); font-weight: 700; }
+.archive-search input {
+  width: 100%; min-height: 44px; padding: 9px 11px; border: 1px solid var(--waka-line);
+  border-radius: 8px; background: var(--waka-paper); color: var(--waka-ink); font: 1rem var(--sans);
+}
+#view-collection .archive-card { border-radius: 9px; box-shadow: none; }
+#view-collection .archive-card-footer { flex-wrap: wrap; padding: 7px; font-size: .78rem; color: var(--waka-muted); }
+.archive-author { flex-basis: 100%; text-align: left; color: var(--waka-ink); font-size: .81rem; overflow-wrap: anywhere; }
+
+@media (max-width: 760px) {
+  #view-presentation .hero, #view-presentation .fantasy-shortcuts { width: calc(100% - 26px) !important; }
+  #view-presentation .hero { grid-template-columns: minmax(0,1fr); margin-top: 15px !important; }
+  #view-presentation .hero-copy { padding: 20px !important; }
+  #view-presentation .hero-title { font-size: clamp(29px,8.7vw,48px) !important; }
+  #view-presentation .hero-actions { margin-top: 9px !important; }
+  #view-presentation .fantasy-shortcut { min-height: 96px; }
+  .home-landscape img { aspect-ratio: 2.65; }
+}
+@media (max-width: 480px) {
+  #view-collection .collection-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #view-collection .archive-actions .archive-search { flex-basis: 100%; }
+}
+
+#view-presentation .hero-copy { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+#view-presentation .hero-title::after { content: none; }
+#view-demo .control-panel { backdrop-filter: none !important; }
+#view-demo .draw-intro p { color: var(--waka-muted); }
+#view-demo #recommend-submit, #view-demo #mood-confirm { box-shadow: none !important; }

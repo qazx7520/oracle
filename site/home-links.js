@@ -13,6 +13,8 @@
   document.getElementById('launch-read-works')?.addEventListener('click',()=>{
     const filter=document.getElementById('archive-filter');
     if(!filter)return;
+    const search=document.getElementById('archive-search');
+    if(search)search.value='';
     filter.value='작품순';
     filter.dispatchEvent(new Event('change',{bubbles:true}));
   });
