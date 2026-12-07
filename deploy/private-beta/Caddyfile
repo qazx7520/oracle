@@ -1,0 +1,74 @@
+{
+	admin off
+	persist_config off
+	auto_https disable_redirects
+	servers {
+		timeouts {
+			read_header 5s
+			read_body 10s
+			write 20s
+			idle 30s
+		}
+		max_header_size 16KB
+	}
+}
+
+{$WAKA_BETA_ORIGIN} {
+	bind {$WAKA_BETA_BIND:127.0.0.1}
+	tls {$WAKA_BETA_CERT} {$WAKA_BETA_KEY}
+
+	header {
+		Cache-Control "no-store"
+		X-Robots-Tag "noindex, nofollow"
+		Referrer-Policy "no-referrer"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+	}
+
+	@closed file {
+		root {$WAKA_BETA_CONTROL_DIR}
+		try_files beta-closed
+	}
+	@new_content {
+		method POST
+		path_regexp ^/oracle/plaza-api/(posts|posts/[0-9a-f]{32}/comments)$
+		file {
+			root {$WAKA_BETA_CONTROL_DIR}
+			try_files writes-paused
+		}
+	}
+	@bad_origin {
+		not method GET HEAD
+		not header Origin {$WAKA_BETA_ORIGIN}
+	}
+	route {
+		respond @closed 503
+		basic_auth bcrypt "Waka private beta" {
+			import {$WAKA_BETA_INVITES}
+		}
+		handle /oracle/* {
+			route {
+				respond @bad_origin 403
+				respond @new_content 503
+				request_body {
+					max_size 40KB
+				}
+				reverse_proxy 127.0.0.1:8925 {
+					header_up Host 127.0.0.1:8925
+					header_up Origin http://127.0.0.1:8925
+					header_up -Authorization
+					header_up -X-Forwarded-User
+					header_up -X-Forwarded-Email
+					header_up -X-Real-IP
+					header_up -X-Forwarded-For
+					header_down Set-Cookie "(?i)^(waka_plaza=[^\r\n]+)$" "${1}; Secure"
+					transport http {
+						dial_timeout 2s
+						response_header_timeout 12s
+					}
+				}
+			}
+		}
+		respond 404
+	}
+}
