@@ -1,10 +1,23 @@
 {
   "name": "waka-kokoro-plaza",
-  "version": "2.6.0",
+  "version": "2.8.0",
   "private": true,
   "scripts": {
     "test": "python3 test/v26-static.py && python3 test/v26-plaza-api.py",
     "test:browser": "node test/v26-browser.cjs",
-    "test:gateway": "python3 test/v26-beta-infra.py"
+    "test:gateway": "python3 test/v26-beta-infra.py",
+    "mobile:build": "node mobile/build.cjs",
+    "android:sync": "npm run mobile:build && cap sync android",
+    "android:open": "cap open android",
+    "android:debug": "npm run android:sync && cd android && ./gradlew assembleDebug",
+    "test:mobile": "node mobile/test.cjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.1.1",
+    "@capacitor/app": "9.0.2",
+    "@capacitor/core": "9.1.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.1.1"
   }
 }

@@ -1,0 +1,17 @@
+{
+  "appId": "io.github.qazx7520.wakamikuji",
+  "appName": "和歌みくじ",
+  "webDir": "dist/mobile",
+  "server": {
+    "appStartPath": "/oracle/index.html"
+  },
+  "android": {
+    "backgroundColor": "#faefeb"
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "style": "LIGHT"
+    }
+  }
+}

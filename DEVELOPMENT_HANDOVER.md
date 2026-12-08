@@ -1,5 +1,15 @@
 # 和歌みくじ 개발 인수인계
 
+## v2.8 App First
+
+- 개발 브랜치는 [v2.8/app-first-android](https://github.com/qazx7520/oracle/tree/v2.8/app-first-android)입니다. v2.8 디자인 `c06d956318b84154e97c20d36e5ea57de8b6f655`과 최신 웹 운영 기준 `002026cd4659ca795f2d2e3f078eb2e16917d024`의 내용을 통합했습니다. 실제 운영 브랜치와 Pages는 별도로 유지합니다.
+- Capacitor 9.1.1을 사용합니다. `mobile/build.cjs`가 공통 웹 코드, 카드 100장, 배경 및 음악을 `dist/mobile`에 복사하고 앱 전용 메뉴와 설정을 적용합니다. 카드 데이터와 그림은 기존 경로에서 관리합니다. Android는 `android/`와 `capacitor.config.json`을 사용합니다. 공개 마음광장과 백엔드 기능은 앱에 포함하지 않습니다. 웹/Python 구현은 보존합니다.
+- Android 빌드는 Node.js 24 이상, JDK 21, Android SDK API 37이 필요합니다. Android 8.0(API 26) 이상이 대상입니다. `npm ci` → `npm run android:debug`를 실행하면 `android/app/build/outputs/apk/debug/app-debug.apk`가 생성됩니다. Android Studio에서는 `npm run android:sync` → `npm run android:open`으로 열고 Run을 선택합니다. USB 연결 기기에는 `adb install -r android/app/build/outputs/apk/debug/app-debug.apk`로 설치할 수 있습니다.
+- 브라우저에서 앱 화면만 보려면 `npm run mobile:build` 후 `python3 -m http.server 8000 --directory dist/mobile`을 실행하고 `http://localhost:8000/oracle/index.html`을 엽니다. `npm run test:mobile`이 빌드 산출물을 검사합니다. Playwright가 설치된 경로를 `WAKA_PLAYWRIGHT_PATH`에 지정하면 브라우저 검증도 실행됩니다. 자체 Chromium을 쓰는 경우 `WAKA_CHROMIUM`을 지정합니다.
+- 웹에서 **도감 → 도감 이전 → 이전 파일 저장**을 누릅니다. Android에서 **설정 → 도감 백업 및 복원 → 도감 이전 열기 → 이전 파일 불러오기**를 눌러 같은 JSON 파일을 선택하면 기존 앱의 수집·즐겨찾기에 합쳐집니다. 웹과 Android는 저장소를 따로 사용합니다. 개인 기록은 기기 안에 남으며 **마음 → 기록 내보내기**에서 별도 JSON으로 직접 저장할 수 있습니다. 이 파일에는 기록 본문이 포함됩니다.
+- 크롬 모바일 에뮬레이션에서 외부 요청을 차단하고 한·일·혼용 추천, 8감정 확정, 카드 뒤집기, 후리가나, 추천 4칸, 이미지 저장, 기록 5종과 재실행, 수집·즐겨찾기 파일 이전을 확인했습니다. 같은 원본 이미지 100장의 바이트 일치와 기존 정적/API 회귀 테스트 11건도 확인했습니다. Android 디버그 APK를 빌드했습니다. [와카 화면](docs/images/app-first/android-waka.jpg) · [마음 화면](docs/images/app-first/android-mind.jpg)
+- 남은 검수는 Android 실기기 비행기 모드, 시스템 뒤로 가기와 안전 영역, 파일 선택기 저장·취소, 장시간 재실행, 기기 간 도감 이전입니다. iOS는 같은 번들을 사용할 수 있으며 macOS와 Xcode에서 대상 추가 및 검증이 필요합니다. 앱 배포·서명 및 새 외부 서비스 설정은 별도 단계입니다.
+
 ## 기준 브랜치와 운영 버전
 
 - GitHub는 `qazx7520/oracle`, 운영 사이트는 `https://qazx7520.github.io/oracle/`입니다. 운영 기준으로 먼저 `d6ccd8bb2304b7f2b8c7510614c95b8d1bfeb5c1`의 한·일 마음광장 소개를 통합했습니다.
